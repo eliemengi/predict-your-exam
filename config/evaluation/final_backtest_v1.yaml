@@ -1,0 +1,83 @@
+# Pre-registered protocol for the FINAL matched backtest (Phase 6). Version-controlled; no exam text.
+#
+# Registered BEFORE any human-verified label exists. Any change requires a new file
+# (final_backtest_v2.yaml) and a new protocol_version; results of different versions are never pooled
+# and a version is never edited after a validated run has used it.
+#
+# Honest limitation: the protocol was written AFTER the Phase 4/5 exploratory results on the
+# PROPOSED labels of the same six midterms had been seen (docs/evaluation.md, docs/ml.md §9). It is
+# therefore not blind to these exams. What it does fix in advance is the candidate set, the metrics,
+# the hyperparameters (unchanged ml_v1 / baselines_v1) and the decision rule — before the verified
+# labels exist. A clean confirmatory test is only possible prospectively (frozen prediction for an
+# exam that has not yet been written).
+protocol_id: final_backtest
+protocol_version: 1
+registered_on: 2026-12-07
+unit_kind: topic                 # coarse topics; task-type groups showed no learnable variation (Phase 5)
+
+configs:                         # hyperparameters are taken from these files, unchanged
+  baselines: {file: baselines/baselines_v1.yaml, config_version: 1}
+  ml: {file: ml/ml_v1.yaml, ml_config_version: 1}
+
+candidates:
+  occurrence: [B0, B3, B4, ML1-recency, ML1-core, ML2-tree, ML3-eb]
+  share: [B5-mean, B5-rw, B5-cond, ML4-share]
+# Not candidates (Phase 5 ablations, kept only in the Phase 5 runs): B1, B2, B6, ML1-freq, ML1-core+topic.
+
+evaluation:
+  schemes: [rolling_origin, semester_grouped, main_only]
+  k_values: [3, 5]
+  min_train: 1
+  metrics:
+    occurrence: {primary: brier, secondary: [average_precision, ndcg_share, precision@3, recall@3, precision@5,
+                                             recall@5, coverage@3, coverage@5]}
+    share: {primary: share_tvd, secondary: [share_mae, coverage@3, ndcg_share]}
+  # Descriptive sensitivity analyses (never used to choose a parameter):
+  leave_one_semester_out: true
+  leave_one_exam_out: true
+  cold_start: true
+
+# AI-proposed alternative labels (data/annotations/review/alternatives.yaml, git-ignored; its sha256
+# is recorded per run). Each scenario sets every item of the named convention to the given option.
+annotation_scenarios:
+  proof_primary: {PROOF_LABELLING: proof_primary}
+  perm_primary: {PERMUTATION_CHECK: perm_primary}
+  group_order_comb: {GROUP_ORDER_COUNT: comb}
+  residue_congruence: {RESIDUE_STRUCTURE_EQUATION: congruence}
+  ring_vs_space_ring: {RING_VS_VECTOR_SPACE: ring}
+  ring_vs_space_space: {RING_VS_VECTOR_SPACE: space}
+  ring_vs_space_split: {RING_VS_VECTOR_SPACE: split}
+  all_alternatives: {PROOF_LABELLING: proof_primary, PERMUTATION_CHECK: perm_primary, GROUP_ORDER_COUNT: comb,
+                     RESIDUE_STRUCTURE_EQUATION: congruence, RING_VS_VECTOR_SPACE: space}
+annotation_scenario_schemes: [rolling_origin, semester_grouped]
+
+# Decision rule. The default is kept unless a challenger meets EVERY criterion. Values are
+# practical-relevance thresholds chosen a priori, not statistically derived; with <= 5 dependent
+# folds no significance test is meaningful, so none is used.
+decision_rule:
+  decision_schemes: [rolling_origin, semester_grouped]
+  occurrence:
+    default: B3
+    challengers: [B0, B4, ML3-eb, ML1-recency, ML2-tree, ML1-core]
+    primary_metric: brier
+    min_improvement: 0.010       # semester-weighted mean over ALL folds (fallback folds count)
+  share:
+    default: B5-mean
+    challengers: [B5-rw, B5-cond, ML4-share]
+    primary_metric: share_tvd
+    min_improvement: 0.010
+  criteria:                      # all must hold for a challenger to qualify
+    - improvement_in_every_decision_scheme      # by >= min_improvement
+    - more_semester_wins_than_losses            # semester-level paired comparison, every decision scheme
+    - better_in_every_leave_one_semester_out    # rolling origin, strictly better
+    - better_in_every_annotation_scenario       # rolling origin, strictly better
+  # Several qualify -> the least complex one (lower rank); equal rank -> better primary metric.
+  complexity_rank: {B0: 0, B3: 1, B4: 2, ML3-eb: 3, ML1-recency: 4, ML2-tree: 5, ML1-core: 6,
+                    B5-mean: 1, B5-rw: 2, B5-cond: 3, ML4-share: 4}
+  # The outcome is BINDING only if all of these hold; otherwise it is reported as provisional.
+  binding_requires:
+    - mode_validated                          # snapshot built from human-verified annotations only
+    - all_corpus_midterms_verified            # no historical midterm missing from the validated snapshot
+    - integrity_and_leakage_checks_pass
+    - annotation_scenarios_available          # base labels rebuilt from annotations equal the snapshot
+    - code_clean                              # no uncommitted changes to tracked files (incl. this protocol)

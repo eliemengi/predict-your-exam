@@ -1,0 +1,82 @@
+# Evidence fusion for prospective predictions (Phase 7). Version-controlled; contains no exam text.
+#
+# FIXED BEFORE ANY TARGET PREDICTION WAS COMPUTED (2026-12-08). These are ENGINEERING ASSUMPTIONS,
+# not learned and not historically validated: no historical curriculum or lecture-note data exists,
+# so these weights cannot be estimated or backtested. Changing anything requires a new file
+# (fusion_v2.yaml); frozen predictions record the sha256 of the file they used.
+fusion_id: F1
+fusion_config_version: 1
+status: engineering_assumption
+
+# Selected operational methods (unchanged evidence-based defaults; ADR 0004/0006, Phase 6.2 runs).
+operational:
+  occurrence: B3          # Beta-Binomial posterior predictive (a genuine probability estimate)
+  share: B5-mean          # unconditional mean point share (normalised over eligible topics)
+comparison:               # reported, never selected here
+  baselines: [B4]
+  ml_config: ml_v1        # all models of config/ml/ml_v1.yaml, fitted on all historical exams
+
+# Three controlled variants: everything is identical except the additional evidence.
+variants:
+  A: {curriculum: false, lecture_notes: false}   # historical evidence only
+  B: {curriculum: true, lecture_notes: false}    # + current slides / exercises / script
+  C: {curriculum: true, lecture_notes: true}     # + personal lecture notes (deduplicated)
+
+# Relevance score (NOT a probability):
+#   A: rel(u) = p_B3(u)
+#   B, C: rel(u) = weight_history * p_B3(u) + weight_context * context_index(u)
+#   context_index(u) = sum_c w_c * x_c(u) / max_u' x_c(u')  /  sum_c w_c      (each component in [0, 1])
+# B uses the curriculum components only (identical to the Phase 4 heuristic H1 v1);
+# C uses the curriculum components AND the lecture-note components in one pooled index.
+relevance:
+  weight_history: 0.5
+  weight_context: 0.5
+  curriculum_components:          # = H1 v1 (config/baselines/baselines_v1.yaml), unchanged
+    cur_regular_n: 1.0
+    cur_supplementary_n: 0.5
+    cur_weeks_n: 1.0
+    cur_lecture_units_n: 0.5
+    cur_struct_recurrence_n: 0.5
+    cur_exam_statements_n: 0.0
+  note_components:                # total 1.0 = the weight of ONE official curriculum component
+    note_independent_items_n: 0.5   # distinct original classroom evidence groups (copies excluded)
+    note_worked_examples_n: 0.25
+    note_proofs_n: 0.125
+    note_counterexamples_n: 0.125
+    note_exam_hints_n: 0.0          # speaker of handwritten remarks not recorded: reported, never weighted
+  rationale: >-
+    Official current material (exercises, slides) is the primary context signal; the student notes
+    are secondary, partly duplicate official slides and exercises (duplicates are removed before
+    counting) and come from one note-taker. Their total weight therefore equals one official
+    curriculum component (about 22 % of the C context index, about 11 % of the relevance score).
+
+# Practice-exam blueprint allocation (a DESIGN CHOICE, not a statistical estimate):
+#   A: alloc(u) = share_B5(u)
+#   B, C: alloc(u) proportional to share_B5(u) * (alpha + (1 - alpha) * context_index(u))
+# Topics with a zero historical share stay at zero (no points are invented for never-examined topics).
+blueprint_allocation:
+  alpha: 0.5
+
+# LA scope scenarios (scope unconfirmed; both are explicit working assumptions, reported with every output).
+scenarios:
+  la_covered_only:
+    units: all coarse topics (LA kept)
+    la_estimates: >-
+      coarse historical B3 / B5-mean estimates for LA, unchanged (no fine-level rescaling: historical LA
+      labels cannot separate introductory vector-space content from later LA content within LA.VEC/LA.SPACE)
+    content_restriction: >-
+      enforced at blueprint / question level only: allowed_fine_topics and the concept whitelist of the
+      generator configuration (target config scenario_restrictions)
+  la_excluded:
+    units: all coarse topics except LA
+    la_estimates: not estimated (excluded by assumption)
+    renormalisation: >-
+      historical point shares renormalised over the remaining topics per exam (LabelTable.restrict_units);
+      occurrence probabilities of the remaining topics are unaffected (LA removed from the unit set)
+
+# Descriptive sensitivity analysis only (never used to choose the values above).
+sensitivity:
+  weight_history: [0.25, 0.5, 0.75]
+  note_scale: [0.0, 0.5, 1.0, 2.0]    # multiplies all note component weights (0 = variant B)
+  alpha: [0.25, 0.5, 0.75]
+  top_k: 5

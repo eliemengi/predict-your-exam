@@ -1,0 +1,54 @@
+# SYNTHETIC example data. Source links and counts are fictitious.
+generator_version: 1
+status: design_defaults
+
+exam:
+  title: "Predict Your Exam – Inoffizielle Probeklausur"
+  module: "Mathematik 1"
+  duration_minutes: 90
+  total_points: 100
+  basis: "Synthetische Übungsvorgaben, keine offiziellen Prüfungsdaten"
+
+# Blueprint: allocation of the frozen prediction (variant output) -> tasks -> points.
+blueprint:
+  # coarse topics that form one task each (merged topics share one task)
+  families:
+    A: {topics: [DIV, MOD], title: "Teilbarkeit und Restklassen"}
+    B: {topics: [FUNC], title: "Abbildungen"}
+    C: {topics: [PERM], title: "Permutationen"}
+    D: {topics: [ALG], title: "Algebraische Strukturen"}
+    E: {topics: [POLY], title: "Polynome"}
+    F: {topics: [LA], title: "Vektorräume", scenarios: [la_covered_only]}
+    G: {topics: [LOGIC, SETS], title: "Logik und Mengen"}
+  min_task_share: 0.025      # a family below this allocation share is not generated (disclosed as a gap)
+  min_task_points: 4
+  min_subtask_points: 2
+  # topics without a reliable generator in v1 (always disclosed as coverage gaps; reasons are shown
+  # in the German report)
+  not_generated:
+    REL: "Relationen: in v1 kein Generator"
+    COMB: "Summen/Binomialkoeffizienten: in v1 kein Generator"
+    TRANSFORM: "Gleichungen/Ungleichungen/Beträge: in v1 kein Generator"
+    PROOF: "freie Beweise lassen sich nicht automatisch prüfen; weggelassen"
+  # floor weight for a sub-task type whose fine topic has no historical share (keeps note-covered
+  # task types possible without letting them dominate)
+  fine_weight_floor: 0.05
+  fill_ratio: 0.85           # stop adding sub-tasks once their base points reach this share of the task points
+  max_attempts: 25           # regeneration attempts per sub-task when validation fails
+
+# Introductory linear algebra.
+la_concepts:
+  allowed: [vector_addition, scalar_multiplication, zero_vector, opposite_vector, vector_space_axioms,
+            axiom_consequences, cartesian_product, subspace_definition, subspace_criterion,
+            examples_counterexamples, finite_field_vectors, scalar_multiples_set, field_requirement]
+  forbidden: [dot_product, cross_product, norm, linear_independence, linear_combination_span, basis,
+              dimension, matrices, linear_maps, linear_systems, determinants, eigenvalues]
+
+layout:
+  answer_space_cm_per_point: 1.0
+  answer_space_min_cm: 3.0
+  answer_space_max_cm: 11.0
+
+render:
+  engine: tectonic           # fallback: pymupdf (simplified math, marked in the manifest)
+  timeout_seconds: 180

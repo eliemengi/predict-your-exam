@@ -1,0 +1,79 @@
+# SYNTHETIC example data. Source links and counts are fictitious.
+conventions_id: math1_hka_annotation_conventions
+version: 1
+taxonomy: math1_hka@1
+adopted_on: 2026-12-08
+status: engineering_default
+supersedes: null
+conventions:
+  PROOF_LABELLING:
+    adopted: content_topic
+    options:
+    - content_topic
+    - proof_primary
+    rule: Proof and proof-critique tasks keep the mathematical content as primary topic; the proof itself is represented
+      by the task type (PROOF / PROOF_CRITIQUE). PROOF.METHOD is added as a vehicle only when a general proof is
+      written or a given argument is critiqued; short "show using (a)" verifications carry the task type only.
+    rationale: Separate proof technique from the subject being assessed.
+    consequence: The coarse unit PROOF is structurally empty for midterms under this policy (never primary). Proof
+      tasks are tracked through the task-type groups. Taxonomy v2 should drop PROOF as a prediction unit rather
+      than predict it as "never".
+    items:
+    - MT-2024-06-17/4a
+    - MT-2025-05-12/1a
+    - MT-2026-06-15/4a
+  PERMUTATION_CHECK:
+    adopted: func_prop
+    options:
+    - func_prop
+    - perm_primary
+    rule: '"Is f a permutation / bijective self-map?" is classified under FUNC.PROP (bijectivity); PERM.NOTATION
+      is a vehicle. If the task additionally asks for a cycle decomposition that is actually required (f bijective),
+      that part is PERM work.'
+    rationale: Classify a bijectivity check by the property tested.
+    items:
+    - MT-2023-12-11/1b
+    - MT-2024-12-16/2b
+    - MT-2025-06-23/3b
+  GROUP_ORDER_COUNT:
+    adopted: perm
+    options:
+    - perm
+    - comb
+    rule: Counting the elements of S_n keeps the permutation context (PERM); COMB is not added.
+    rationale: The object being counted is a permutation group.
+    taxonomy_gap: no fine topic for 'symmetric group S_n and its order'; PERM.NOTATION is the nearest code
+    items:
+    - MT-2025-05-12/4b
+  RESIDUE_STRUCTURE_EQUATION:
+    adopted: congruence
+    options:
+    - structure
+    - congruence
+    rule: 'Equations inside a structure defined by residue arithmetic are classified by the operation actually required:
+      if solving reduces to a linear congruence, MOD.LINEQ is primary and the structure (ALG.HIER) is a vehicle.'
+    rationale: The example requires modular arithmetic, independent of the surrounding structure.
+    items:
+    - MT-2024-12-16/3a
+    - MT-2025-06-23/4a
+  RING_VS_VECTOR_SPACE:
+    adopted: split
+    options:
+    - ring
+    - space
+    - split
+    rule: Items that carry out ring/field arithmetic inside a vector-space representation receive equal primary
+      weights ALG.RING 0.5 + LA.SPACE 0.5. Conceptual questions about the consequence of a missing field property
+      follow the context topic (see exceptions).
+    rationale: The fixture tests a split label and an exception for a purely conceptual question.
+    exceptions:
+      MT-2024-06-17/2b:
+        option: space
+        reason: Only the vector space axiom is tested.
+    items:
+    - MT-2025-06-23/1b
+    - MT-2024-06-17/2b
+taxonomy_gaps:
+- item: MT-2025-05-12/4b
+  nearest: PERM.NOTATION
+  gap: Group cardinality in the example taxonomy

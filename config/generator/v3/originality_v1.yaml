@@ -1,0 +1,41 @@
+# SYNTHETIC example data. Source links and counts are fictitious.
+# polynomial [11, [3, 1, 7, 0, 9, 5]]
+# affine_map [13, 7, 8]
+# finite_map [5, [4, 2, 2, 1, 5]]
+# permutation [5, [4, 1, 5, 3, 2]]
+# euclid_pair [43, 89]
+registry_version: 1
+canonical: kind|json(values) with lists of ints; polynomials as (modulus, coefficients descending); affine maps
+  as (n, a mod n, b mod n) on {0..n-1}; finite maps and permutations as (n, images of 1..n); Euclid pairs sorted
+fingerprints:
+- kind: polynomial
+  item: demo-blocklist/1
+  sha256: fa09199b930ac24d739e4e072e9945b5dd600960bd1dd8614dcbfa781ced1ae2
+- kind: affine_map
+  item: demo-blocklist/2
+  sha256: 37aa694833ddc0f811e1f0b65c894450c1536e12666da18f75c95ff3106a91d3
+- kind: finite_map
+  item: demo-blocklist/3
+  sha256: c3463371ba3d3e4e690f62e70ab4091c9b56f2d1813c963e28c65f4049703da8
+- kind: permutation
+  item: demo-blocklist/4
+  sha256: 26573a62202bcf0172d59bdccdc21379a3b958429bd05297f883957a295ecc1c
+- kind: euclid_pair
+  item: demo-blocklist/5
+  sha256: 0fec25c6b3acef39e8683b11abee4c2c8d5613cca490ddf934e103e670cba521
+excluded_families:
+- id: op_a_plus_kb
+  description: op a plus kb
+  reason: Practice generator exclusion
+- id: proof_squares
+  description: proof squares
+  reason: Practice generator exclusion
+- id: proof_powers
+  description: proof powers
+  reason: Practice generator exclusion
+- id: la_repeated_subspace
+  description: la repeated subspace
+  reason: Practice generator exclusion
+- id: tf_ss26_forms
+  description: tf ss26 forms
+  reason: Practice generator exclusion

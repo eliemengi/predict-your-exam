@@ -1,0 +1,68 @@
+# Topic and task-type taxonomy for the synthetic Mathematics 1 example.
+# Version-controlled; contains no examination text.
+# Level 1 = coarse topic (primary prediction unit), level 2 = fine topic.
+# `conditional: true` marks topics whose examination relevance is unconfirmed
+# for the current target (linear algebra).
+taxonomy_id: math1_hka
+version: 1
+blocks:
+  B1: Language and tools
+  B2: Divisibility and residue classes
+  B3: Functions and algebraic structures
+  B4: Linear algebra
+topics:
+  - {code: LOGIC, name: Logic, block: B1}
+  - {code: LOGIC.PROP, name: Propositional logic, parent: LOGIC}
+  - {code: LOGIC.PRED, name: Predicate logic and quantifiers, parent: LOGIC}
+  - {code: SETS, name: Sets, block: B1}
+  - {code: SETS.OPS, name: Set operations and cardinality, parent: SETS}
+  - {code: SETS.POWER, name: Power sets and subsets, parent: SETS}
+  - {code: REL, name: Relations, block: B1}
+  - {code: REL.EQUIV, name: Equivalence and order relations, parent: REL}
+  - {code: TRANSFORM, name: Equations, inequalities, absolute values, block: B1}
+  - {code: PROOF, name: Proof methods, block: B1}
+  - {code: PROOF.METHOD, name: Direct, indirect and inductive proofs, parent: PROOF}
+  - {code: COMB, name: Sums, products, factorials, binomials, block: B2}
+  - {code: DIV, name: Divisibility, block: B2}
+  - {code: DIV.BASIC, name: Divisors, primes, prime factorisation, parent: DIV}
+  - {code: DIV.GCD, name: GCD and Euclidean algorithm, parent: DIV}
+  - {code: DIV.BEZOUT, name: Extended Euclid and Bezout identity, parent: DIV}
+  - {code: MOD, name: Modular arithmetic and residue classes, block: B2}
+  - {code: MOD.ARITH, name: Residue class arithmetic and operation tables, parent: MOD}
+  - {code: MOD.INV, name: Inverses, zero divisors, unit groups, parent: MOD}
+  - {code: MOD.LINEQ, name: Linear congruences and residue class equations, parent: MOD}
+  - {code: MOD.POW, name: Modular exponentiation and Fermat, parent: MOD}
+  - {code: FUNC, name: Functions, block: B3}
+  - {code: FUNC.DEF, name: Value tables, graphs, domain and codomain, parent: FUNC}
+  - {code: FUNC.PROP, name: Injectivity, surjectivity, bijectivity, parent: FUNC}
+  - {code: FUNC.COMP, name: Composition and inverse functions, parent: FUNC}
+  - {code: PERM, name: Permutations, block: B3}
+  - {code: PERM.NOTATION, name: Table and cycle notation, parent: PERM}
+  - {code: PERM.OPS, name: Composition, powers, inverses, transpositions, parent: PERM}
+  - {code: ALG, name: Algebraic structures, block: B3}
+  - {code: ALG.HIER, name: Semigroup-monoid-group hierarchy, parent: ALG}
+  - {code: ALG.RING, name: Rings, fields, semirings, parent: ALG}
+  - {code: POLY, name: Polynomials, block: B3}
+  - {code: POLY.ARITH, name: Polynomial arithmetic and tuple notation, parent: POLY}
+  - {code: POLY.DIV, name: Polynomial division, parent: POLY}
+  - {code: POLY.ROOTS, name: Roots, linear factors, Horner, irreducibility, parent: POLY}
+  - {code: LA, name: Linear algebra, block: B4, conditional: true}
+  - {code: LA.VEC, name: Vectors, dot and cross product, norms, parent: LA, conditional: true}
+  - {code: LA.SPACE, name: Vector spaces, span, independence, basis, dimension, parent: LA, conditional: true}
+  - {code: LA.MAT, name: Matrices and matrix products, parent: LA, conditional: true}
+  - {code: LA.MAP, name: Linear and affine maps, homogeneous coordinates, parent: LA, conditional: true}
+  - {code: LA.LGS, name: Systems of linear equations, parent: LA, conditional: true}
+  - {code: LA.DET, name: Determinants, parent: LA, conditional: true}
+  - {code: LA.EIGEN, name: Eigenvalues and diagonalisation, parent: LA, conditional: true}
+task_types:
+  - {code: COMPUTE, name: Carry out a calculation}
+  - {code: TABLE, name: Build a value or operation table}
+  - {code: GRAPH_SKETCH, name: Sketch a graph or diagram}
+  - {code: CLASSIFY, name: Decide or classify a property with justification}
+  - {code: TRUE_FALSE, name: True/false or single-choice statements}
+  - {code: FORMALIZE, name: State a definition or formalise a statement}
+  - {code: SOLVE_EQUATION, name: Solve an equation or congruence}
+  - {code: PROOF, name: Write a proof}
+  - {code: PROOF_CRITIQUE, name: Find or correct errors in a given argument}
+  - {code: CONSTRUCT, name: Construct an example, counterexample or object}
+  - {code: EXPLAIN, name: Explain or interpret a result}

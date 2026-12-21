@@ -1,0 +1,122 @@
+# =====================================================================
+# ExamPredict .gitignore — RESTRICTIVE BY DESIGN
+# Academic material, extracted content, credentials and predictions
+# must never be committed. When in doubt, ignore.
+# =====================================================================
+
+# --- Academic source material (any location) ------------------------
+*.pdf
+*.PDF
+*.zip
+*.ZIP
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.docx
+*.pptx
+*.xlsx
+*.png
+*.jpg
+*.jpeg
+
+# --- Local data (raw, extracted, annotations, synthetic) --------------
+/data/*
+!/data/README.md
+!/data/.gitkeep
+
+# --- Predictions and experiment outputs (private) --------------------
+/predictions/*
+!/predictions/README.md
+/experiments/runs/
+/experiments/models/
+# serialized models are executable data; never commit them
+*.joblib
+*.pkl
+*.pickle
+/reports/*
+!/reports/README.md
+
+# --- Credentials / environment ---------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# --- Python ----------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log
+
+# --- Databases / dumps -----------------------------------------------
+*.sql.gz
+*.dump
+*.sqlite
+*.db
+pgdata/
+
+# --- Editors / OS ----------------------------------------------------
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Claude local settings -------------------------------------------
+.claude/settings.local.json
+
+# Local workspaces, exports and development tools
+.claude/
+.codex/
+.agents/
+fixtures/
+private/
+exports/
+artifacts/
+*.sql
+*.sqlite*
+*.bak
+*.backup
+*.tar.*
+*.gz
+*.parquet
+*.npy
+*.npz
+*.csv
+*.json*
+*.txt
+*.tex
+*.log
+*.pfx
+*.p12
+*.crt
+*.der
+*.onnx
+*.pt
+*.bin
+*.doc
+*.ppt
+*.tif*
+*.webp
+*.odt
+*.xls
+*.ods
+*.rtf
+*.svg
+PHASE_*.md
+CLAUDE.md
+AGENTS.md

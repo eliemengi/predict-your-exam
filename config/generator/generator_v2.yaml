@@ -1,0 +1,65 @@
+# SYNTHETIC example data. Source links and counts are fictitious.
+generator_version: 2
+style: {id: math1_hka_midterm, version: 1}
+
+exam:
+  title: "Probeklausur (inoffiziell)"
+  module: "Mathematik 1"
+  duration_minutes: 90
+  total_points: 100
+  basis: "Synthetische Übungsvorgaben, keine offiziellen Prüfungsdaten"
+
+blueprint:
+  # families in task order (LA last, as in every historical exam that contained LA)
+  families:
+    G:  {topics: [LOGIC, SETS], title: "Logik und Mengen"}
+    A:  {topics: [DIV, MOD], title: "Teilbarkeit und Restklassen"}
+    BC: {topics: [FUNC, PERM], title: "Funktionen und Permutationen"}
+    D:  {topics: [ALG], title: "Algebraische Strukturen"}
+    E:  {topics: [POLY], title: "Polynome"}
+    F:  {topics: [LA], title: "Vektorräume", scenarios: [la_covered_only]}
+  min_task_points: 4                   # smallest historical task: 4 points
+  min_part_points: 1
+  max_points_per_weight: 1.8           # above: a second compound of the family is added (own task)
+  max_attempts: 25
+  not_generated:                       # topics with zero allocation in the frozen variant
+    COMB: "Allokation 0 in der eingefrorenen Prognose; nur im Modus balanced/supplemental"
+    PROOF: "als Themen-Einheit Allokation 0; Beweise erscheinen als Aufgabentyp innerhalb anderer Themen"
+    REL: "Allokation 0 in der eingefrorenen Prognose; nur im Modus balanced/supplemental"
+    TRANSFORM: "Allokation 0 in der eingefrorenen Prognose; nur im Modus balanced/supplemental"
+
+coverage:                              # study-coverage constraints (recorded as selection reasons)
+  dominant_fine_topic: {min_share_within_unit: 0.4, min_exams: 3}   # primary template must cover it
+  min_topic_share: 0.04                # every family topic with >= 4 % allocation is covered by a chosen template
+  min_proof_parts: 1                   # PROOF / PROOF_CRITIQUE type: 3 of 6 historical exams contain a proof task
+  proof_budget_share: 0.3              # budget of an added proof compound within its family (bounded by template range)
+
+selection:                             # versioned heuristic (no learned weights; never changes B3 or the payload)
+  heuristic_version: 1
+  pattern_bonus: 0.5                   # x (1 + bonus * exams_with_pattern / 6)
+  note_bonus: 0.5                      # x (1 + bonus * share of template methods in deduplicated note evidence)
+  exercise_bonus: 0.25                 # x (1 + bonus) if current exercises exist for a template topic
+  floor: 0.002                         # weight floor for templates whose fine topics have no history
+
+modes:
+  prediction_faithful: {supplemental_share: 0.0, description: "nur Themen mit Allokation > 0 (Standard)"}
+  balanced: {supplemental_share: 0.15, description: "15 % der Punkte für Themen ohne Allokation (REL/COMB/TRANSFORM)"}
+  supplemental: {supplemental_share: 0.30, description: "30 % Ergänzungsthemen; keine Prognose-Darstellung"}
+
+final_exams:  # Synthetic examples; reissues retain the original seed.
+  - {label: demo3, scenario: la_covered_only, variant: C, seed: 3100, mode: prediction_faithful}
+  - {label: demo4, scenario: la_excluded, variant: C, seed: 3100, mode: prediction_faithful}
+
+la_concepts:
+  allowed: [vector_addition, scalar_multiplication, zero_vector, opposite_vector, vector_space_axioms,
+            axiom_consequences, cartesian_product, subspace_definition, subspace_criterion,
+            examples_counterexamples, finite_field_vectors, scalar_multiples_set, field_requirement]
+  forbidden: [dot_product, cross_product, norm, linear_independence, linear_combination_span, basis,
+              dimension, matrices, linear_maps, linear_systems, determinants, eigenvalues]
+
+workload:                              # transparent reference only (no measured solution times exist)
+  minutes_per_point: 0.9               # 90 minutes / 100 points
+
+render:
+  engine: tectonic
+  timeout_seconds: 180

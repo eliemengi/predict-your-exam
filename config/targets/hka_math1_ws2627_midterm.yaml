@@ -1,0 +1,56 @@
+# SYNTHETIC example data. No observations from actual exams or course documents.
+target_id: hka_math1_ws2627_midterm
+module: HKA-IWI-MATH1
+semester: WS2026/27
+exam_kind: midterm
+attempt: main
+exam_date: 2026-12-22
+exam_date_provenance: synthetic_example
+exam_start_time: null
+exam_timezone: Europe/Berlin
+responsible_author: null
+responsible_author_reported: null
+author_source: null
+scope:
+  confirmed: true
+  confirmed_scenario: la_excluded
+  confirmation:
+    source: owner_reported_lecturer_statement
+    record: I-000000000000
+    relayed_on: 2026-12-09
+    stated_on: null
+    documentary_evidence: false
+  covered_topics: [LOGIC, SETS, REL, TRANSFORM, PROOF, COMB, DIV, MOD, FUNC, PERM, ALG, POLY]
+  conditional_topics: []
+  excluded_topics: [LA]
+  lecture_units:
+    included: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    excluded: [19]
+    excluded_material:
+      slides: {document: "root:demo-slides.pdf", pages: "91-96", unit: 19}
+      lecture_notes: {block: B19, unit: 19}
+    excluded_material_preserved_for: final_examination
+information_cutoff: null
+
+current_material:
+  semester: WS2026/27
+  exercise_documents: ["root:demo-Übungen.pdf", "root:demo-Zusatzübungen.pdf"]
+  solution_documents: ["root:demo-Übungen-Lösungen.pdf"]
+  slides_document: "root:demo-slides.pdf"
+  script_document: "root:demo-script.pdf"
+
+scope_scenarios:
+  la_conditional: {LA: conditional}
+  la_included: {LA: covered}
+  la_excluded: {LA: excluded}
+  la_covered_only: {LA: covered}
+
+scenario_restrictions:
+  la_covered_only:
+    LA:
+      allowed_fine_topics: [LA.VEC, LA.SPACE]
+      covered_content: "vector space axioms and elementary consequences; vectors in R^n, K^n, Z_p^n; subspace
+        definition and criterion with examples/counterexamples"
+      not_covered: "dot/cross product, norms, linear independence, basis, dimension, matrices, linear maps,
+        systems of linear equations, determinants, eigenvalues"
+      basis: synthetic alternative for introductory vector-space questions

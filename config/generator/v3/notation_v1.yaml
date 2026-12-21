@@ -1,0 +1,240 @@
+# SYNTHETIC example data. Source links and counts are fictitious.
+registry_version: 1
+rules:
+- id: N-POLY-NAMES
+  concept: polynomial division
+  representation: dividend p(X), divisor m(X), quotient q(X), remainder r(X); p(X) = m(X) * q(X) + r(X)
+  sources:
+  - doc: demo-script.pdf
+    page: 1
+    ref: N-POLY-NAMES
+    inspection: synthetic
+  context: Example notation for polynomial division
+  exceptions: []
+  grammars:
+  - poly_division_zp
+  enforcement: generator
+- id: N-POLY-OPS
+  concept: operations on polynomials
+  representation: ordinary + and \cdot between polynomials, also over Z_p; never the residue operators \oplus/\odot
+  sources:
+  - doc: demo-script.pdf
+    page: 2
+    ref: N-POLY-OPS
+    inspection: synthetic
+  context: Example notation for operations on polynomials
+  exceptions: []
+  grammars:
+  - poly_division_zp
+  enforcement: lint
+- id: N-POLY-COEFF
+  concept: coefficients over Z_m
+  representation: unique representatives 0..m-1 without brackets and without minus signs
+  sources:
+  - doc: demo-script.pdf
+    page: 3
+    ref: N-POLY-COEFF
+    inspection: synthetic
+  context: Example notation for coefficients over Z_m
+  exceptions: []
+  grammars:
+  - poly_division_zp
+  enforcement: lint
+- id: N-POLY-TUPLE
+  concept: tuple notation
+  representation: descending coefficients (c_n, ..., c_0) incl. zero placeholders; inline with commas, written schemes
+    without commas
+  sources:
+  - doc: demo-script.pdf
+    page: 4
+    ref: N-POLY-TUPLE
+    inspection: synthetic
+  context: Example notation for tuple notation
+  exceptions: []
+  grammars:
+  - poly_division_zp
+  enforcement: generator
+- id: N-POLY-DEGREE
+  concept: degree
+  representation: \deg(p)
+  sources:
+  - doc: demo-script.pdf
+    page: 5
+    ref: N-POLY-DEGREE
+    inspection: synthetic
+  context: Example notation for degree
+  exceptions: []
+  grammars:
+  - true_false_page
+  enforcement: lint
+- id: N-EUCLID-TABLE
+  concept: extended Euclidean algorithm
+  representation: table M = q * m + r with columns alpha, beta and two start rows; result ggT(a,b) = alpha*a + beta*b,
+    Probe
+  sources:
+  - doc: demo-script.pdf
+    page: 6
+    ref: N-EUCLID-TABLE
+    inspection: synthetic
+  context: Example notation for extended Euclidean algorithm
+  exceptions: []
+  grammars:
+  - euclid_congruence
+  enforcement: lint
+- id: N-BEZOUT-SPELLING
+  concept: name of the lemma
+  representation: Bezout (course spelling, no accent)
+  sources:
+  - doc: demo-script.pdf
+    page: 7
+    ref: N-BEZOUT-SPELLING
+    inspection: synthetic
+  context: Example notation for name of the lemma
+  exceptions: []
+  grammars:
+  - euclid_congruence
+  - true_false_page
+  enforcement: lint
+- id: N-RESIDUE-CLASS
+  concept: residue classes and their operations
+  representation: '[a] with \oplus, \ominus, \odot in \mathbb{Z}_m; final results as unique representatives; congruence
+    a \equiv b \pmod{n}'
+  sources:
+  - doc: demo-script.pdf
+    page: 8
+    ref: N-RESIDUE-CLASS
+    inspection: synthetic
+  context: Example notation for residue classes and their operations
+  exceptions: []
+  grammars:
+  - euclid_congruence
+  - true_false_page
+  enforcement: lint
+- id: N-MOD-OPERATOR
+  concept: mod as an operation
+  representation: (a + b) \bmod n in definitions of functions and operations
+  sources:
+  - doc: demo-script.pdf
+    page: 9
+    ref: N-MOD-OPERATOR
+    inspection: synthetic
+  context: Example notation for mod as an operation
+  exceptions: []
+  grammars:
+  - structure_operation
+  - function_mod_formula
+  enforcement: generator
+- id: N-CYCLES-CIRC
+  concept: canonical cycles
+  representation: cycles of the canonical decomposition joined by \circ, smallest element first, fixed points included
+  sources:
+  - doc: demo-script.pdf
+    page: 10
+    ref: N-CYCLES-CIRC
+    inspection: synthetic
+  context: Example notation for canonical cycles
+  exceptions: []
+  grammars:
+  - function_finite_map
+  - function_mod_formula
+  - true_false_page
+  enforcement: lint
+- id: N-COMPOSITION-ORDER
+  concept: composition of maps and permutations
+  representation: (g \circ f)(x) = g(f(x)) - right to left
+  sources:
+  - doc: demo-script.pdf
+    page: 11
+    ref: N-COMPOSITION-ORDER
+    inspection: synthetic
+  context: Example notation for composition of maps and permutations
+  exceptions: []
+  grammars:
+  - true_false_page
+  - proof_critique_page
+  enforcement: validator
+- id: N-FUNC-SIGNATURE
+  concept: function definition
+  representation: 'f : M \to M with explicit values or f(x) := ...; Wertetabelle x | f(x); graph with arrows; injektiv/surjektiv/bijektiv
+    ''mit Begründung'''
+  sources:
+  - doc: demo-script.pdf
+    page: 12
+    ref: N-FUNC-SIGNATURE
+    inspection: synthetic
+  context: Example notation for function definition
+  exceptions: []
+  grammars:
+  - function_finite_map
+  - function_mod_formula
+  enforcement: generator
+- id: N-GROUP-TERMS
+  concept: algebraic-structure hierarchy
+  representation: Magma, Halbgruppe, Monoid, Gruppe, abelsche Gruppe; abgeschlossen, assoziativ, neutrales Element,
+    inverse Elemente, kommutativ
+  sources:
+  - doc: demo-script.pdf
+    page: 13
+    ref: N-GROUP-TERMS
+    inspection: synthetic
+  context: Example notation for algebraic-structure hierarchy
+  exceptions: []
+  grammars:
+  - structure_operation
+  enforcement: generator
+- id: N-VECTOR-COLUMN
+  concept: vectors and K^n
+  representation: arrow vectors \vec v as columns; componentwise + and \cdot in K^n; null vector \vec 0; -\vec v
+    = (-1) \cdot \vec v
+  sources:
+  - doc: demo-script.pdf
+    page: 14
+    ref: N-VECTOR-COLUMN
+    inspection: synthetic
+  context: Example notation for vectors and K^n
+  exceptions: []
+  grammars:
+  - vector_space_intro
+  - true_false_page
+  enforcement: lint
+- id: N-SUBSPACE
+  concept: subspace
+  representation: 'U \subseteq V Unterraum: U \neq \emptyset, closed under + and scaling; consequence \vec 0 \notin
+    U => kein Unterraum'
+  sources:
+  - doc: demo-script.pdf
+    page: 15
+    ref: N-SUBSPACE
+    inspection: synthetic
+  context: Example notation for subspace
+  exceptions: []
+  grammars:
+  - vector_space_intro
+  - true_false_page
+  enforcement: generator
+- id: N-HEADING
+  concept: main-task heading
+  representation: '''<n>  Aufgabe: <short topic> (<p1>+<p2>+...=<total>)'' on one line, no word ''Punkte'''
+  sources:
+  - doc: demo-script.pdf
+    page: 16
+    ref: N-HEADING
+    inspection: synthetic
+  context: Example notation for main-task heading
+  exceptions: []
+  grammars:
+  - all
+  enforcement: lint
+- id: N-DEFINE
+  concept: definitions
+  representation: ''':='' for definitions of sets, maps and operations'
+  sources:
+  - doc: demo-script.pdf
+    page: 17
+    ref: N-DEFINE
+    inspection: synthetic
+  context: Example notation for definitions
+  exceptions: []
+  grammars:
+  - all
+  enforcement: generator

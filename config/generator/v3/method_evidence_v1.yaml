@@ -1,0 +1,297 @@
+# SYNTHETIC example data. Source links and counts are fictitious.
+registry_version: 1
+methods:
+  mod.mult_table:
+    topic: "MOD"
+    description: "multiplication table of Z_m (without row/column 0)"
+    lecture: [{doc: demo-slides.pdf, pages: [2], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week1.1']
+    solutions: [{page: 1, inspection: synthetic}]
+    note_ops: [residue_table]
+  mod.inverse_inspection:
+    topic: "MOD"
+    description: "multiplicative inverses in Z_p by trying (Brute Force) / reading a table"
+    lecture: [{doc: demo-slides.pdf, pages: [4], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week1.2']
+    solutions: [{page: 2, inspection: synthetic}]
+    note_ops: [modular_inverse]
+  mod.inverse_euclid:
+    topic: "MOD"
+    description: "inverse of [a] in Z_m from the extended Euclidean algorithm"
+    lecture: [{doc: demo-slides.pdf, pages: [6], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week1.3']
+    solutions: []
+    note_ops: [modular_inverse, extended_euclid]
+  mod.linear_congruence:
+    topic: "MOD"
+    description: "solve [a] (.) x = [b] in Z_m with unique representative and Probe"
+    lecture: [{doc: demo-slides.pdf, pages: [8], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week1.4']
+    solutions: [{page: 4, inspection: synthetic}]
+    note_ops: [residue_equation]
+  mod.solution_count:
+    topic: "MOD"
+    description: "number of solutions of a * x = b (mod m): none or t = ggT(m, a) solutions (sub-periods)"
+    lecture: [{doc: demo-slides.pdf, pages: [10], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week1.5']
+    solutions: [{page: 5, inspection: synthetic}]
+    note_ops: [residue_equation]
+  mod.equation_in_structure:
+    topic: "MOD"
+    description: "solve an equation a0 * x = b0 in a finite structure defined with mod"
+    lecture: [{doc: demo-slides.pdf, pages: [12], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week2.1']
+    solutions: []
+    note_ops: [residue_equation]
+  mod.congruence_reasoning:
+    topic: "MOD"
+    description: "argue with the definition a = b (mod n) <=> n | (a - b)"
+    lecture: [{doc: demo-slides.pdf, pages: [14], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week2.2']
+    solutions: [{page: 7, inspection: synthetic}]
+    note_ops: [congruence_definition]
+  mod.cancellation:
+    topic: "MOD"
+    description: "cancelling a factor in a congruence only if it is invertible modulo n"
+    lecture: [{doc: demo-slides.pdf, pages: [16], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week2.3']
+    solutions: [{page: 8, inspection: synthetic}]
+    note_ops: [modular_inverse, zero_divisor_check]
+  mod.units_zero_divisors:
+    topic: "MOD"
+    description: "invertible elements and zero divisors of Z_m"
+    lecture: [{doc: demo-slides.pdf, pages: [18], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week2.4']
+    solutions: []
+    note_ops: [zero_divisor_check, modular_inverse]
+  mod.power_reduction:
+    topic: "MOD"
+    description: "powers modulo m (Fermat / exponent reduction)"
+    lecture: [{doc: demo-slides.pdf, pages: [20], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week2.5']
+    solutions: [{page: 10, inspection: synthetic}]
+    note_ops: [modular_power_fermat, exponent_reduction, power_table]
+  div.euclid_table:
+    topic: "DIV"
+    description: "ggT with the Euclidean algorithm in the table M = q * m + r"
+    lecture: [{doc: demo-slides.pdf, pages: [22], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week3.1']
+    solutions: [{page: 11, inspection: synthetic}]
+    note_ops: [gcd_euclid]
+  div.bezout_table:
+    topic: "DIV"
+    description: "extended Euclidean algorithm with alpha/beta columns and Probe"
+    lecture: [{doc: demo-slides.pdf, pages: [24], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week3.2']
+    solutions: []
+    note_ops: [extended_euclid]
+  div.divisibility_reasoning:
+    topic: "DIV"
+    description: "argue with a | b <=> b = k * a, k in Z"
+    lecture: [{doc: demo-slides.pdf, pages: [26], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week3.3']
+    solutions: [{page: 13, inspection: synthetic}]
+    note_ops: [divisibility_definition, divisibility_rule_proof]
+  poly.tuple_division_zp:
+    topic: "POLY"
+    description: "polynomial division over Z_p in the written tuple scheme"
+    lecture: [{doc: demo-slides.pdf, pages: [28], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week3.4']
+    solutions: [{page: 14, inspection: synthetic}]
+    note_ops: [polynomial_long_division, polynomial_division_f2, division_with_remainder]
+  poly.expanded_representation:
+    topic: "POLY"
+    description: "convert between tuple notation and written-out powers of X"
+    lecture: [{doc: demo-slides.pdf, pages: [30], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week3.5']
+    solutions: []
+    note_ops: [polynomial_tuple]
+  poly.division_check:
+    topic: "POLY"
+    description: "Probe p(X) = m(X) * q(X) + r(X) (product and sum of polynomials)"
+    lecture: [{doc: demo-slides.pdf, pages: [32], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week4.1']
+    solutions: [{page: 16, inspection: synthetic}]
+    note_ops: [polynomial_add_mult]
+  poly.zero_divisor_degree:
+    topic: "POLY"
+    description: "degree of a product over Z_m with zero divisors"
+    lecture: [{doc: demo-slides.pdf, pages: [34], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week4.2']
+    solutions: [{page: 17, inspection: synthetic}]
+    note_ops: [degree_theorem]
+  poly.roots:
+    topic: "POLY"
+    description: "roots of a polynomial over Z_p by evaluation; linear factors"
+    lecture: [{doc: demo-slides.pdf, pages: [36], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week4.3']
+    solutions: []
+    note_ops: [root_linear_factor, root_count_proof]
+  func.graph_finite:
+    topic: "FUNC"
+    description: "arrow graph of a map on a finite set"
+    lecture: [{doc: demo-slides.pdf, pages: [38], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week4.4']
+    solutions: [{page: 19, inspection: synthetic}]
+    note_ops: [function_table_graph]
+  func.value_table:
+    topic: "FUNC"
+    description: "value table x | f(x) of a map defined by a formula with mod"
+    lecture: [{doc: demo-slides.pdf, pages: [40], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week4.5']
+    solutions: [{page: 20, inspection: synthetic}]
+    note_ops: [function_table_graph]
+  func.injective_surjective:
+    topic: "FUNC"
+    description: "decide injective / surjective / bijective with justification"
+    lecture: [{doc: demo-slides.pdf, pages: [42], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week5.1']
+    solutions: []
+    note_ops: [injective_surjective_check]
+  func.minimal_modification:
+    topic: "FUNC"
+    description: "minimal change of a finite map that makes it bijective"
+    lecture: []
+    exercises: []
+    solutions: []
+    note_ops: []
+  func.inverse_function:
+    topic: "FUNC"
+    description: "inverse function with complete declaration"
+    lecture: [{doc: demo-slides.pdf, pages: [46], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week5.3']
+    solutions: [{page: 23, inspection: synthetic}]
+    note_ops: [inverse_function]
+  func.composition:
+    topic: "FUNC"
+    description: "composition g o f and its properties"
+    lecture: [{doc: demo-slides.pdf, pages: [48], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week5.4']
+    solutions: []
+    note_ops: [composition]
+  perm.canonical_cycles:
+    topic: "PERM"
+    description: "canonical cycle decomposition (incl. fixed points, joined by o)"
+    lecture: [{doc: demo-slides.pdf, pages: [50], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week5.5']
+    solutions: [{page: 25, inspection: synthetic}]
+    note_ops: [cycle_decomposition]
+  perm.composition:
+    topic: "PERM"
+    description: "composition of (non-disjoint) cycles, right to left"
+    lecture: [{doc: demo-slides.pdf, pages: [52], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week6.1']
+    solutions: [{page: 26, inspection: synthetic}]
+    note_ops: [permutation_composition]
+  perm.inverse_order:
+    topic: "PERM"
+    description: "inverse permutation and order (smallest n with sigma^n = id)"
+    lecture: [{doc: demo-slides.pdf, pages: [54], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week6.2']
+    solutions: []
+    note_ops: [permutation_inverse]
+  alg.group_investigation:
+    topic: "ALG"
+    description: "investigate all group properties of (G, *) (closure, associativity, neutral element, inverses)"
+    lecture: [{doc: demo-slides.pdf, pages: [56], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week6.3']
+    solutions: [{page: 28, inspection: synthetic}]
+    note_ops: [structure_axiom_table, group_table, inverse_rules]
+  alg.commutativity:
+    topic: "ALG"
+    description: "decide commutativity with justification or counterexample"
+    lecture: [{doc: demo-slides.pdf, pages: [58], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week6.4']
+    solutions: [{page: 29, inspection: synthetic}]
+    note_ops: [structure_axiom_table]
+  alg.ring_field:
+    topic: "ALG"
+    description: "ring / field properties, units, (Z_m \\ {0}, (.)) as a group"
+    lecture: [{doc: demo-slides.pdf, pages: [60], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week6.5']
+    solutions: []
+    note_ops: [ring_field_check, zero_product]
+  alg.group_theorems:
+    topic: "ALG"
+    description: "elementary group theorems (uniqueness of neutral/inverse elements)"
+    lecture: [{doc: demo-slides.pdf, pages: [62], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week7.1']
+    solutions: [{page: 31, inspection: synthetic}]
+    note_ops: [group_theorem_proof, inverse_rules]
+  la.vector_arithmetic:
+    topic: "LA"
+    description: "componentwise addition, scaling and opposite vectors in K^n (incl. Z_p^n)"
+    lecture: [{doc: demo-slides.pdf, pages: [93], inspection: synthetic}]
+    exercises: []
+    solutions: []
+    note_ops: [vector_arithmetic, finite_field_vectors]
+  la.scalar_multiples:
+    topic: "LA"
+    description: "set of all scalar multiples {t * v | t in K} (line through the origin, trace in Z_p^2)"
+    lecture: [{doc: demo-slides.pdf, pages: [94], inspection: synthetic}]
+    exercises: []
+    solutions: []
+    note_ops: [trace_span_zp]
+  la.subspace_proof:
+    topic: "LA"
+    description: "show U is a subspace (non-empty, closed under + and scaling)"
+    lecture: [{doc: demo-slides.pdf, pages: [95], inspection: synthetic}]
+    exercises: []
+    solutions: []
+    note_ops: [subspace_check, axiom_based_proof]
+  la.subspace_counterexample:
+    topic: "LA"
+    description: "refute the subspace property (null vector missing, or a closure counterexample)"
+    lecture: [{doc: demo-slides.pdf, pages: [96], inspection: synthetic}]
+    exercises: []
+    solutions: []
+    note_ops: [subspace_check]
+  la.axioms:
+    topic: "LA"
+    description: "vector-space axioms and their first consequences (0 * v = 0)"
+    lecture: [{doc: demo-slides.pdf, pages: [91], inspection: synthetic}]
+    exercises: []
+    solutions: []
+    note_ops: [vector_space_axioms, axiom_based_proof]
+  logic.quantifier_negation:
+    topic: "LOGIC"
+    description: "negate quantified statements"
+    lecture: [{doc: demo-slides.pdf, pages: [74], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week8.2']
+    solutions: [{page: 37, inspection: synthetic}]
+    note_ops: [quantifier_negation, predicate_evaluation]
+  logic.propositional:
+    topic: "LOGIC"
+    description: "tautologies / equivalences of propositional formulas"
+    lecture: [{doc: demo-slides.pdf, pages: [76], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week8.3']
+    solutions: [{page: 38, inspection: synthetic}]
+    note_ops: [truth_table, logic_equivalence_transform]
+  sets.element_subset:
+    topic: "SETS"
+    description: "element vs subset, power sets and their cardinality"
+    lecture: [{doc: demo-slides.pdf, pages: [78], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week8.4']
+    solutions: []
+    note_ops: [element_vs_subset, cardinality]
+  sets.operations:
+    topic: "SETS"
+    description: "set operations and set identities"
+    lecture: [{doc: demo-slides.pdf, pages: [80], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week8.5']
+    solutions: [{page: 40, inspection: synthetic}]
+    note_ops: [set_operations]
+  assess.true_false_justify:
+    topic: "ASSESS"
+    description: "decide true/false and justify in 1-2 sentences"
+    lecture: [{doc: demo-slides.pdf, pages: [82], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week9.1']
+    solutions: [{page: 41, inspection: synthetic}]
+    note_ops: []
+  assess.proof_critique:
+    topic: "ASSESS"
+    description: "evaluate the steps of a proposed proof individually and repair it ('Fehlersuche')"
+    lecture: [{doc: demo-slides.pdf, pages: [84], inspection: synthetic}]
+    exercises: ['root:demo-Übungen.pdf#week9.2']
+    solutions: []
+    note_ops: []

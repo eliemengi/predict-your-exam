@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exampredict"
+version = "0.1.0"
+description = "Local-first, scientifically rigorous exam topic analysis and prediction (modular monolith)."
+readme = "README.md"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "pymupdf>=1.24",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "psycopg[binary]>=3.2",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "sympy>=1.13",          # Phase 7.1: independent symbolic validation of generated tasks
+]
+# PDF typesetting uses the external Tectonic binary. See README.md.
+# Without it, a PyMuPDF fallback renders simplified PDFs.
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+exampredict = "exampredict.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "data: requires the local academic source documents (skipped if absent)",
+    "db: requires the local PostgreSQL container (skipped if unreachable)",
+]

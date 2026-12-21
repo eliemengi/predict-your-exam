@@ -1,0 +1,83 @@
+# Phase 5 model configuration. Version-controlled; contains no exam text.
+# All hyperparameters are fixed A PRIORI (before any ML result was seen). The sensitivity grids
+# below are descriptive only and must never be used to pick a value that is then reported as an
+# unbiased result. Changing anything here requires bumping `ml_config_version`.
+ml_config_version: 1
+random_seed: 0
+
+# Fold eligibility (applies to every fitted model). A training row is usable only if its own
+# history (fold-local, see docs/ml.md) contains >= 1 labelled exam; rows without any history carry
+# no historical signal. A model is fitted only if >= `min_train_exams` exams contribute usable rows
+# and (classifiers) both classes occur; otherwise the predictor falls back to a named baseline and
+# records the reason. Folds are never dropped.
+eligibility:
+  min_row_history: 1
+  min_train_exams: 2
+
+# Feature sets (names are Phase 3 feature columns, recomputed fold-locally from training labels).
+# The ladder freq -> recency -> core -> core+topic is the pre-declared complexity comparison (H3/H4).
+feature_sets:
+  freq: [hist_occ_rate_smoothed]
+  recency: [hist_occ_rate_smoothed, hist_recent_rate, hist_exams_since_last]
+  core: [hist_n_prev, hist_occ_rate_smoothed, hist_recent_rate, hist_exams_since_last,
+         hist_share_mean, hist_share_mean_cond, ctx_is_ws, ctx_is_resit]
+
+models:
+  ML1-freq:
+    family: logistic_regression
+    method_kind: ml
+    features: freq
+    params: {C: 0.1, topic_identity: false}
+    fallback: B3
+  ML1-recency:
+    family: logistic_regression
+    method_kind: ml
+    features: recency
+    params: {C: 0.1, topic_identity: false}
+    fallback: B3
+  ML1-core:
+    family: logistic_regression
+    method_kind: ml
+    features: core
+    params: {C: 0.1, topic_identity: false}
+    fallback: B3
+  ML1-core+topic:
+    family: logistic_regression
+    method_kind: ml
+    features: core
+    params: {C: 0.1, topic_identity: true}
+    fallback: B3
+  ML2-tree:
+    family: decision_tree
+    method_kind: ml
+    features: core
+    params: {max_depth: 2, min_samples_leaf: 10, leaf_prior: [1.0, 1.0]}
+    fallback: B3
+  ML3-eb:
+    family: empirical_bayes_beta_binomial
+    method_kind: statistical
+    features: null
+    params: {bounds: [0.05, 100.0]}
+    fallback: B3
+  ML4-share:
+    family: nonnegative_ridge_share_blend
+    method_kind: ml
+    features: null
+    params: {components: [hist_share_mean, hist_share_rw, hist_share_last, cond_share], shrinkage: 1.0}
+    fallback: B5-mean
+
+evaluation:
+  k_values: [3, 5]
+  schemes: [rolling_origin, semester_grouped, main_only]
+  min_train: 1
+  # matched baselines are evaluated in the same run on exactly the same folds
+  baselines: [B0, B1, B2, B3, B4, B5-mean, B5-rw, B5-cond, B6]
+  references:
+    occurrence: [B3, B4, B0]
+    share: [B5-mean, B5-rw, B5-cond]
+
+sensitivity:
+  leave_one_exam_out: true
+  grids:
+    ML1-core: {C: [0.01, 0.1, 1.0]}
+    ML2-tree: {max_depth: [1, 2]}

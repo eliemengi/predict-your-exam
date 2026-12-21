@@ -1,0 +1,27 @@
+# SYNTHETIC example data. No observations from actual exams or course documents.
+target_id: hka_math1_ws2627_midterm
+module: HKA-IWI-MATH1
+semester: WS2026/27
+exam_kind: midterm
+attempt: main
+exam_date: null
+responsible_author: null
+author_source: null
+scope:
+  confirmed: false
+  covered_topics: [LOGIC, SETS, REL, TRANSFORM, PROOF, COMB, DIV, MOD, FUNC, PERM, ALG, POLY]
+  conditional_topics: [LA]
+  excluded_topics: []
+information_cutoff: null
+
+current_material:
+  semester: WS2026/27
+  exercise_documents: ["root:demo-Übungen.pdf", "root:demo-Zusatzübungen.pdf"]
+  solution_documents: ["root:demo-Übungen-Lösungen.pdf"]
+  slides_document: "root:demo-slides.pdf"
+  script_document: "root:demo-script.pdf"
+
+scope_scenarios:
+  la_conditional: {LA: conditional}
+  la_included: {LA: covered}
+  la_excluded: {LA: excluded}

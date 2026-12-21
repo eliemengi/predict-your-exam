@@ -1,0 +1,86 @@
+# SYNTHETIC example data. Source links and counts are fictitious.
+registry_version: 1
+status: engineering_default
+requires_instructor_information: true
+historical_midterms:
+- MT-2023-12-11
+- MT-2024-06-17
+- MT-2024-12-16
+- MT-2025-05-12
+- MT-2025-06-23
+- MT-2026-06-15
+formats:
+  true_false:
+    original_term_de: Wahr/Falsch-Fragen
+    historical:
+      frequency: 4 of 6 synthetic cases
+      items:
+      - item: MT-2023-12-11/3
+        note: Demo true false
+      - item: MT-2024-12-16/4
+        note: Demo true false
+      - item: MT-2025-05-12/4
+        note: Demo true false
+      - item: MT-2026-06-15/2
+        note: Demo true false
+      related: []
+    current:
+    - Synthetic format example
+    realization:
+      role: true_false
+    interpretation: Practice format only. NOT established for an actual exam.
+  error_finding:
+    original_term_de: Fehlersuche
+    historical:
+      frequency: 2 of 6 synthetic cases
+      items:
+      - item: MT-2024-06-17/4
+        note: Demo error finding
+      - item: MT-2025-05-12/1
+        note: Demo error finding
+      related: []
+    current:
+    - Synthetic format example
+    realization:
+      methods_any:
+      - assess.error_finding
+      - assess.proof_critique
+    interpretation: Practice format only. NOT established for an actual exam.
+    caps:
+      compact_items_max: 1
+      compact_points_max: 4
+  parameter_question:
+    original_term_de: Parameteraufgaben
+    historical:
+      frequency: 0 of 6 synthetic cases
+      items: []
+      related: []
+    current:
+    - Synthetic format example
+    realization:
+      methods_any:
+      - mod.parameter_case_analysis
+    interpretation: Practice format only. NOT established for an actual exam.
+    caps:
+      items_max: 1
+      points_max: 6
+  proof_with_given_steps:
+    original_term_de: geführter Beweis
+    historical:
+      frequency: 3 of 6 synthetic cases
+      items:
+      - item: MT-2024-06-17/4
+        note: Demo proof with given steps
+      - item: MT-2025-05-12/1
+        note: Demo proof with given steps
+      - item: MT-2026-06-15/4
+        note: Demo proof with given steps
+      related: []
+    current:
+    - Synthetic format example
+    realization:
+      role: proof_critique
+      printed_steps_min: 5
+    interpretation: Practice format only. NOT established for an actual exam.
+format_caps:
+  compact_format_points_max: 10

@@ -1,0 +1,17 @@
+name: pye-release
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: pye_test
+      POSTGRES_USER: pye_test
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a unique disposable password in .env}
+    ports:
+      - "127.0.0.1:55439:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "pye_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 20

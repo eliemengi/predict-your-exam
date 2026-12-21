@@ -1,0 +1,101 @@
+# SYNTHETIC example data. Source links and counts are fictitious.
+generator_version: 3
+status: engineering_default
+style: {id: math1_hka_midterm, version: 2}
+registries:
+  notation: config/generator/v3/notation_v1.yaml
+  methods: config/generator/v3/method_evidence_v1.yaml
+  grammars: config/generator/v3/grammars_v1.yaml
+  originality: config/generator/v3/originality_v1.yaml
+
+exam:
+  module: "Mathematik 1"
+  semester: "WS 2026/27"
+  duration_minutes: 90
+  total_points: 100
+  aids: "wie für die echte Klausur angekündigt; Taschenrechner werden nicht benötigt"   # no confirmed aid rule is claimed
+
+budget:                                # Phase 7.5 §16
+  source: "variant_output.blueprint_allocation of the frozen member (share x total_points)"
+  primary_topic_rule: >-
+    every graded item carries exactly one primary topic (conventions_v1 primary-topic rule); true/false
+    statements carry the topic of their statement, the proof critique the topic of its claim; secondary
+    concepts are recorded but never receive points (no double counting, no split allocation)
+  tolerance:                           # declared before final generation; reasons in docs/adr/0010
+    per_topic_abs_min: 3               # smallest historical graded item that carries a topic (2-3 points)
+    per_topic_rel: 0.20                # allowed deviation grows with the target: max(3, ceil(0.2 * target))
+    aggregate_tvd_points: 8.0          # 0.5 * sum |realised - target| over all topics
+  planner:
+    algorithm: "exhaustive over page-2 grammar sets x optional parts x proof claim topic; greedy convex point fill and greedy true/false topic choice per combination (documented heuristic, not a proven optimum)"
+    near_optimal_slack_points: 2.0     # plans with sum|dev| <= best + slack form the eligible set
+    plan_choice: evidence_weighted_seeded   # within the eligible set: seeded draw ~ product of grammar weights
+    tf_max_per_topic: 2
+    tf_min_distinct_topics: 4
+    zero_target_topics: excluded       # a topic with allocation 0 never receives points
+
+evidence:                              # Phase 7.5 §14.5 - transparent engineering heuristic (method_kind: heuristic)
+  heuristic_version: 1
+  method_kind: heuristic
+  # evidence index of a method m in [0, 1]: sum_k w_k * c_k(m) / sum_k w_k over the components below
+  components:
+    lecture: 0.25                      # c = min(1, distinct slide/script pages / saturation.lecture_pages)
+    exercise: 0.50                     # c = min(1, payload-verified exercises / saturation.exercises)
+    solution: 0.25                     # c = min(1, solution pages / saturation.solutions)
+    notes: 0.50                        # c = min(1, sum of note-group weights / saturation.note_weight)
+  saturation: {lecture_pages: 2, exercises: 2, solutions: 1, note_weight: 2.0}
+  note_kind_weights: {worked_example: 1.0, counterexample: 0.8, proof: 0.6, theorem: 0.6, definition: 0.6,
+                      remark: 0.3, scratch: 0.3}
+  note_uncertainty_weights: {low: 1.0, medium: 0.5, high: 0.25}   # multiplicative; ambiguous notes count less
+  note_group_scope: method_topic_unit  # only groups of the method's own topic unit (trace[topic]); PROOF unit for assess.*
+  copies: excluded                     # payload.lecture_notes.trace[*].copies never count
+  exam_hints: weight_0                 # E168 and any hint without a recorded speaker: 0
+  missing: zero                        # a missing source contributes 0 (never imputed)
+  # candidate (grammar, part method choice, statement, claim): index = mean over its methods;
+  # selection weight = historical_prior x (floor + (1 - floor) x index)  -> bounded in [floor, 1] x prior
+  floor: 0.25
+  historical:
+    recency: {MT-2026-06-15: 1.0, MT-2025-06-23: 0.8, MT-2025-05-12: 0.8, MT-2024-12-16: 0.5,
+              MT-2024-06-17: 0.5, MT-2023-12-11: 0.5}
+    relation: {same_grammar: 1.0, related: 0.5, format_only: 0.25}
+    prior: "1 + sum over historical items of recency x relation (grammars only; statements and claims: 1)"
+    class_prior: "plan draw: a class of alternative grammars (e.g. the two function grammars) uses the union of their distinct items (each item once, strongest relation)"
+  counterfactual: "notes component removed (weight dropped from the denominator); everything else held fixed"
+
+true_false:                            # Phase 7.5 §10.2 - documented balancing rule
+  min_true: 2
+  max_true: 4
+  forbid_strict_alternation: true      # neither wfwfwf nor fwfwfw
+  max_redraws: 60                      # seeded redraws of truth parameters; exceeded -> generation fails
+
+proof:
+  defects_min: 1
+  defects_max: 2
+
+linear_algebra:                        # Phase 7.5 §17
+  allowed: [vector_addition, scalar_multiplication, zero_vector, opposite_vector, vector_space_axioms,
+            axiom_consequences, cartesian_product, subspace_definition, subspace_criterion,
+            examples_counterexamples, finite_field_vectors, scalar_multiples_set, field_requirement]
+  forbidden: [dot_product, cross_product, norm, linear_independence, linear_combination_span, basis,
+              dimension, matrices, linear_maps, linear_systems, determinants, eigenvalues]
+  forbidden_terms: [linear unabhängig, linear abhängig, Linearkombination, Basis, Dimension, Matrix, Matrizen,
+                    Skalarprodukt, Kreuzprodukt, Vektorprodukt, Norm, lineare Abbildung, Gleichungssystem,
+                    Determinante, Eigenwert, span]
+  subspace_decision_points_max: 8      # V2 rejection: 16 points of repeated subspace decisions
+  subspace_decisions_max: 2
+
+workload:                              # engineering indicators only (no measured solution times exist)
+  max_parts_per_task: 5
+  max_graded_items: 30
+  min_points_per_part: 2
+
+originality:
+  max_redraws: 40                      # redraws after a fingerprint / close-reuse hit (recorded as attempts)
+
+render:
+  engine: tectonic
+  timeout_seconds: 180
+
+final_exams:  # Synthetic examples; reissues retain the original seed.
+  - {label: demo5, scenario: la_covered_only, variant: C, seed: 3101}
+  - {label: demo6, scenario: la_excluded, variant: C, seed: 3102}
+  - {label: demo6r1, scenario: la_excluded, variant: C, seed: 3102, supersedes: demo6}

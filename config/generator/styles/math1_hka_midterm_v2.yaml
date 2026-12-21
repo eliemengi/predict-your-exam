@@ -1,0 +1,103 @@
+# SYNTHETIC example data. Source links and counts are fictitious.
+kind: exam_style_profile
+style_id: math1_hka_midterm
+style_version: 2
+status: operational_profile
+module: Mathematik 1
+derived_from:
+  method: Synthetic practice layout with fixed operational constraints
+  human_verification: false
+  supersedes_for_generator: 3
+operational:
+  page:
+    paper: a4
+    font_size_pt: 10
+    font: latin_modern
+    margins_mm:
+      left: 30
+      right: 30
+      top: 19.7
+      bottom: 22.0
+    footskip_mm: 13.3
+  pages:
+  - role: cover
+    tasks: 0
+  - role: compact_tasks
+    tasks: 4
+  - role: true_false
+    tasks: 1
+  - role: proof_critique
+    tasks: 1
+  main_tasks: 6
+  heading:
+    numbered: true
+    template: 'Aufgabe: {topic} ({breakdown}={total})'
+    breakdown_separator: +
+    single_line: true
+    size: Large
+    max_topic_chars: 26
+  subtask:
+    label: (\alph*).
+    itemsep_pt: 3
+  answer_medium:
+    compact_tasks: separate_sheets
+    true_false: embedded
+    proof_critique: embedded_or_separate
+  true_false:
+    statements: 6
+    points_per_statement: 3
+    checkbox_labels:
+    - wahr
+    - falsch
+    lines_per_statement: 3
+    line_spacing_mm: 8.4
+    gap_after_statement_mm: 4.0
+  proof_critique:
+    steps_min: 5
+    steps_max: 7
+    step_numbering: roman
+    copy_of_steps: true
+    copy_gap_mm: 12.7
+    points:
+      evaluate: 3
+      correct: 8
+  cover:
+    title: Inoffizielle Probeklausur
+    identity_fields:
+    - Name
+    - Vorname
+    - Datum
+    identity_row_height_mm: 10.1
+    points_table_rows:
+    - Aufgabe
+    - Punkte
+    - Erreicht
+    forbidden_content:
+    - Prognose
+    - prediction
+    - Seed
+    - seed
+    - Generator
+    - generator
+    - Modus
+    - Workflow
+    - SHA
+    - sha256
+    - Version
+    - Hash
+    - Stichtag
+    - Variante
+    - payload
+    - Payload
+    - v01
+    - __
+  footer:
+    page_number: center
+    unofficial_mark: Inoffizielle Probeklausur
+  overflow_policy:
+    action: fail
+    permitted_resolutions:
+    - compact_section_spacing
+    - inline_short_displays
+descriptive:
+  purpose: Exercise the four-page template without measuring source documents

@@ -1,0 +1,220 @@
+# SYNTHETIC example data. Source links and counts are fictitious.
+kind: exam_style_profile
+style_id: math1_hka_midterm
+style_version: 1
+status: descriptive_profile
+module: Mathematik 1
+derived_from:
+  exams:
+  - MT-2023-12-11
+  - MT-2024-06-17
+  - MT-2024-12-16
+  - MT-2025-05-12
+  - MT-2025-06-23
+  - MT-2026-06-15
+  method: Synthetic layout fixture
+  human_verification: false
+primary_style:
+  choice: Compact exercise booklet
+  justification: Predictable page budget
+  variants: []
+visual:
+  paper: a4
+  font_size_pt: 10
+  margins_mm:
+    left: 30
+    right: 30
+  heading_top_mm: 20
+  heading:
+    size: Large
+    weight: bold
+    align: left
+  subtask_label: (\alph*).
+  page_number:
+    position: center
+    format: plain
+    baseline_mm: 286
+  header: none
+  cover_page: true
+  points_table:
+    rows:
+    - Aufgabe
+    - Punkte
+    - Erreicht
+    sum_symbol: \Sigma
+    double_rules: true
+  answer_space: none
+  tasks_flow_continuously: true
+  display_math: centred displays for definitions of sets, functions, polynomials, permutations, vectors
+  not_reproduced:
+  - university and course identifiers on the cover
+  - name / matriculation / degree-programme fields
+  - bonus and return-day check boxes
+  - any logo, signature or authentication feature
+notation:
+  residue_class:
+    format: '[a]'
+    operators:
+      add: \oplus
+      sub: \ominus
+      mul: \odot
+    ring: (\mathbb{Z}_m, \oplus, \odot)
+    final_results: unique representative 0..m-1
+  congruence:
+    format: a \equiv b \pmod{m}
+    note: Distinguish equality from congruence.
+  mod_operator: (3 \cdot x - 5) \bmod 8 for function definitions
+  gcd: \operatorname{ggT}(a, b)
+  euclid_table:
+    columns:
+    - M = q \cdot m + r
+    - \alpha
+    - \beta
+  definitions: :=
+  sets:
+    power_set: \mathcal{P}(A)
+    cardinality: '|B|'
+    divisor_set: T_n
+  functions:
+    signature: f\colon M \to M
+    table: Wertetabelle
+    graph: Arrows from input to output
+    inverse: f^{-1} (Umkehrfunktion), preimage f^{-1}(\{y\}) kept distinct
+  permutations:
+    group: S_n
+    two_line: pmatrix, 'Tabellenschreibweise'
+    cycles: 'canonical cycles incl. fixed points, space separated: (1 4 3)(2)(5)'
+    transposition: \tau_{i,j}
+    composition: (\sigma \circ \tau)(i) = \sigma(\tau(i))
+  polynomials:
+    variable: X
+    ring: \mathbb{Z}_p[X]
+    tuple: descending coefficients (a_n, ..., a_0)
+    division_scheme: written long division in tuple notation with -( ... ) rows and a 'Probe'
+  vectors:
+    name: \vec{v}
+    layout: column
+    zero: \vec{0}
+  checks: '''Probe'' with \checkmark'
+language:
+  verbs:
+  - Ermitteln Sie
+  - Überprüfen Sie
+  justification_markers:
+  - mit Begründung
+  dependency_markers:
+  - aus dem vorigen Teil
+  hints:
+  - Hinweis
+structure:
+  duration_minutes: 90
+  total_points:
+    observed:
+    - 80
+    - 80
+    - 80
+    - 80
+    - 80
+    - 80
+  main_tasks:
+    observed:
+    - 4
+    - 4
+    - 4
+    - 4
+    - 4
+    - 4
+    target:
+    - 4
+  subtask_points:
+    median: 3
+    quartiles:
+    - 2
+    - 3
+    - 5
+composition:
+  typical_order:
+  - FUNC
+  - POLY
+  - MOD
+  - LOGIC
+difficulty:
+  gcd_bezout:
+    numbers: two positive integers
+    points:
+    - 4
+    - 6
+  true_false:
+    points_per_statement:
+    - 2
+    - 3
+connected_patterns:
+  P1:
+    name: gcd/Bezout -> residue-class linear equations
+    exams:
+    - MT-2024-06-17
+    - MT-2024-12-16
+    - MT-2025-06-23
+  P2:
+    name: modular function -> value table -> injective/surjective -> permutation -> canonical cycles
+    exams:
+    - MT-2024-06-17
+    - MT-2025-05-12
+    - MT-2026-06-15
+  P3:
+    name: permutation -> cycles -> powers/compositions -> inverse -> transposition
+    exams:
+    - MT-2023-12-11
+    - MT-2024-12-16
+    - MT-2025-06-23
+  P4:
+    name: Z_p tables -> tuple notation -> long division -> X powers -> check
+    exams:
+    - MT-2023-12-11
+    - MT-2025-05-12
+    - MT-2026-06-15
+  P5:
+    name: shared polynomials -> sum -> product -> division feasibility
+    exams:
+    - MT-2023-12-11
+    - MT-2025-05-12
+  P6:
+    name: finite structure -> hierarchy -> identity/inverses -> commutativity -> equations
+    exams:
+    - MT-2023-12-11
+    - MT-2024-12-16
+    - MT-2025-06-23
+  P7:
+    name: residue ring -> not a field -> unit group -> classification
+    exams:
+    - MT-2024-12-16
+    - MT-2025-06-23
+  P8:
+    name: shared vectors -> arithmetic -> derived properties
+    exams:
+    - MT-2024-06-17
+    - MT-2025-06-23
+  P9:
+    name: divisor sets / statement -> predicate -> formalisation -> negation -> set
+    exams:
+    - MT-2023-12-11
+    - MT-2025-05-12
+  P10:
+    name: claim + proof proposal -> correct steps -> corrected proof
+    exams:
+    - MT-2024-06-17
+    - MT-2025-05-12
+    - MT-2026-06-15
+  P11:
+    name: statement list (true/false)
+    exams:
+    - MT-2023-12-11
+    - MT-2024-12-16
+    - MT-2025-05-12
+    - MT-2026-06-15
+  P12:
+    name: function -> properties -> minimal modification
+    exams:
+    - MT-2023-12-11
+    - MT-2024-12-16
+    - MT-2025-06-23

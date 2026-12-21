@@ -1,0 +1,183 @@
+# SYNTHETIC example data. Source links and counts are fictitious.
+registry_version: 1
+historical_exams: [MT-2023-12-11, MT-2024-06-17, MT-2024-12-16, MT-2025-05-12, MT-2025-06-23, MT-2026-06-15]
+recent_exams: [MT-2025-05-12, MT-2025-06-23, MT-2026-06-15]
+grammars:
+  poly_division_zp:
+    title: Polynome
+    role: compact_tasks
+    scenarios: [la_covered_only, la_excluded]
+    historical: [{item: MT-2023-12-11/2, relation: same_grammar, note: Synthetic poly division zp}, {item: MT-2025-05-12/2, relation: related, note: Synthetic poly division zp}, {item: MT-2026-06-15/3, relation: same_grammar, note: Synthetic poly division zp}]
+    prerequisites: [MOD.ARITH, MOD.INV, POLY.ARITH, POLY.DIV]
+    shared_objects: "prime p in {5, 7}; p(X) of degree 5, m(X) of degree 2 with leading coefficient != 1 (a table or the inverses of Z_p are needed)"
+    dependency: "(a) feeds (b): the inverse of the leading coefficient of m(X); (b) feeds (c) and (d)"
+    presentation: "p(X), m(X) written out with powers of X; division requested in tuple notation (Tupelschreibweise)"
+    answer_format: "tuple scheme without commas, q(X), r(X) written out, Probe in the tuple scheme or written out"
+    workload: {steps: "4 division steps over Z_p, 1 product, 1 sum", arithmetic: "single-digit products mod p"}
+    parameter_families: ["p in {5,7}", "deg p = 5, deg m = 2, lead(m) in {2..p-1}", "deg r <= 1, r != 0 or r = 0 (both allowed)"]
+    validators: [division identity p = m*q + r over Z_p (independent re-multiplication), deg r < deg m, table / inverse brute force]
+    limitations: [the tuple scheme itself is rendered from the computed quotient; its intermediate rows are structurally checked only]
+    parts:
+      - {id: table, topic: MOD, points: [2, 3, 3], methods: [mod.mult_table, mod.inverse_inspection], choose_method: evidence}
+      - {id: division, topic: POLY, points: [8, 10, 10], methods: [poly.tuple_division_zp]}
+      - {id: written_out, topic: POLY, points: [2, 2, 3], methods: [poly.expanded_representation]}
+      - {id: check, topic: POLY, points: [5, 6, 7], methods: [poly.division_check]}
+      - {id: roots, topic: POLY, points: [2, 3, 3], methods: [poly.roots], optional: true}
+  function_finite_map:
+    title: Funktionen
+    role: compact_tasks
+    scenarios: [la_covered_only, la_excluded]
+    alternatives_of: function
+    historical: [{item: MT-2023-12-11/1, relation: same_grammar, note: Synthetic function finite map}, {item: MT-2024-12-16/2, relation: related, note: Synthetic function finite map}, {item: MT-2025-06-23/3, relation: same_grammar, note: Synthetic function finite map}]
+    prerequisites: [FUNC.DEF, FUNC.PROP, PERM.NOTATION]
+    shared_objects: "f: M -> M on M = {1,...,n}, n in {6,7}, given by its assignments x |-> f(x); exactly one value is hit twice"
+    dependency: "(a)/(b) investigate f; (c) modifies f to f~ (two valid answers); (d) and (e) use the student's f~"
+    presentation: "assignment list 'x |-> f(x)'; questions with 'mit Begründung'"
+    answer_format: "arrow graph, yes/no with a witness, f~ as assignment list, canonical cycles joined by o incl. fixed points"
+    workload: {steps: "read 6-7 arrows, 2 witnesses, 1 modification, 1 cycle decomposition", arithmetic: none}
+    parameter_families: ["n in {6,7}", "one collision f(x1) = f(x2), one value missed", "the other values form a partial permutation"]
+    validators: [brute-force injectivity/surjectivity, both admissible modifications enumerated, cycles recomposed and compared]
+    limitations: [func.minimal_modification has no current exercise or lecture evidence (historical only)]
+    parts:
+      - {id: graph, topic: FUNC, points: [2, 2, 3], methods: [func.graph_finite]}
+      - {id: properties, topic: FUNC, points: [3, 4, 5], methods: [func.injective_surjective]}
+      - {id: modify, topic: FUNC, points: [2, 3, 4], methods: [func.minimal_modification]}
+      - {id: cycles, topic: PERM, points: [3, 3, 4], methods: [perm.canonical_cycles]}
+      - {id: inverse, topic: PERM, points: [2, 3, 3], methods: [perm.inverse_order], optional: true}
+  function_mod_formula:
+    title: Funktionen
+    role: compact_tasks
+    scenarios: [la_covered_only, la_excluded]
+    alternatives_of: function
+    historical: [{item: MT-2024-06-17/3, relation: same_grammar, note: Synthetic function mod formula}, {item: MT-2025-05-12/3, relation: related, note: Synthetic function mod formula}, {item: MT-2026-06-15/1, relation: same_grammar, note: Synthetic function mod formula}]
+    prerequisites: [FUNC.DEF, FUNC.PROP, FUNC.COMP, PERM.NOTATION, MOD.INV]
+    shared_objects: "M = {0,...,n-1}, n in {7,8,9,10}; f(x) := (a*x + b) mod n with ggT(a,n) > 1 and g(x) := (c*x + d) mod n with ggT(c,n) = 1"
+    dependency: "(a) tables of f and g; (b) properties from the tables; (c) cycles of the bijective g; (d) inverse function of g"
+    presentation: "definition with ':=' and 'mod', value table x | f(x) requested"
+    answer_format: "value table, yes/no with collision or missing value, canonical cycles, g^{-1}(x) := (u*x + v) mod n"
+    workload: {steps: "2 tables of n values, 2 witnesses, 1 cycle decomposition, 1 inverse mod n", arithmetic: "products < 100"}
+    parameter_families: ["n in {7,8,9,10}", "ggT(a,n) in {2,3}", "ggT(c,n) = 1, c != 1"]
+    validators: ["tables recomputed", "properties by brute force", "cycles recomposed", "inverse checked by g^(-1)(g(x)) = x for all x"]
+    limitations: []
+    parts:
+      - {id: table, topic: FUNC, points: [2, 2, 3], methods: [func.value_table]}
+      - {id: properties, topic: FUNC, points: [3, 4, 5], methods: [func.injective_surjective]}
+      - {id: inverse_fn, topic: FUNC, points: [2, 3, 4], methods: [func.inverse_function]}
+      - {id: cycles, topic: PERM, points: [3, 3, 4], methods: [perm.canonical_cycles]}
+      - {id: order, topic: PERM, points: [2, 3, 3], methods: [perm.inverse_order], optional: true}
+  structure_operation:
+    title: Algebraische Strukturen
+    role: compact_tasks
+    scenarios: [la_covered_only, la_excluded]
+    historical: [{item: MT-2023-12-11/4, relation: same_grammar, note: Synthetic structure operation}, {item: MT-2024-12-16/1, relation: related, note: Synthetic structure operation}, {item: MT-2025-06-23/2, relation: same_grammar, note: Synthetic structure operation}]
+    prerequisites: [ALG.HIER, MOD.ARITH]
+    shared_objects: "G = {0,...,n-1} (or {1,...,p-1}) with an operation a * b defined by a formula mod n"
+    dependency: "(a) unified investigation (closure, associativity, neutral element, inverses) and classification; (b) commutativity; (c) an equation in (G, *) uses the neutral element/inverses from (a)"
+    presentation: "one instruction for the whole hierarchy investigation (not one micro-question per axiom)"
+    answer_format: "classification Magma / Halbgruppe / Monoid / Gruppe / abelsche Gruppe with reasons or counterexamples"
+    workload: {steps: "4 axioms with argument or counterexample, 1 commutativity argument, 1 equation", arithmetic: "mod n, n <= 11"}
+    parameter_families:
+      - "add_shift: a * b := (a + b + c) mod n  -> abelian group"
+      - "add_mult: a * b := (a + b + a*b) mod n -> commutative monoid, not a group"
+      - "difference: a * b := (a - b) mod n -> magma only (not associative, no neutral element)"
+      - "scaled_mult: a * b := (c*a*b) mod p on {1,...,p-1} -> abelian group"
+    excluded_families: [op_a_plus_kb]
+    validators: [all axioms by brute force over the finite table, equation solved by exhaustive search]
+    limitations: [the written argument for associativity is template text; only the property itself is computed]
+    parts:
+      - {id: hierarchy, topic: ALG, points: [9, 10, 12], methods: [alg.group_investigation]}
+      - {id: commutative, topic: ALG, points: [2, 2, 3], methods: [alg.commutativity]}
+      - {id: equation, topic: MOD, points: [3, 3, 4], methods: [mod.equation_in_structure]}
+      - {id: inverses, topic: ALG, points: [2, 3, 3], methods: [alg.group_investigation], optional: true}
+  euclid_congruence:
+    title: Restklassen
+    role: compact_tasks
+    scenarios: [la_covered_only, la_excluded]
+    historical: [{item: MT-2024-06-17/1, relation: same_grammar, note: Synthetic euclid congruence}, {item: MT-2024-12-16/3, relation: related, note: Synthetic euclid congruence}, {item: MT-2025-06-23/4, relation: same_grammar, note: Synthetic euclid congruence}]
+    prerequisites: [DIV.GCD, DIV.BEZOUT, MOD.INV, MOD.ARITH]
+    shared_objects: "modulus m in [20, 60] and a with ggT(a, m) = 1; a second factor k with ggT(k, m) = t > 1"
+    dependency: "(a) Bezout coefficients give (b) the inverse; (b) solves (c); (d) needs t = ggT(k, m)"
+    presentation: "residue classes with the operators (+), (.), final results with unique representatives"
+    answer_format: "Euclid table M = q*m + r with alpha | beta columns, 'Also: ggT = ... = alpha*M + beta*m', Probe"
+    workload: {steps: "3-5 Euclid rows, back substitution, 1 product mod m, t solutions", arithmetic: "calculator-free, numbers < 100"}
+    parameter_families: ["m in [20,60]", "3-5 division steps", "t = ggT(k,m) in {2,3,4}, solvable or not solvable"]
+    validators: [ggT by an independent algorithm, alpha*a + beta*m recomputed, inverse checked by product, solution sets by exhaustive search]
+    limitations: []
+    parts:
+      - {id: euclid, topic: DIV, points: [4, 5, 6], methods: [div.euclid_table, div.bezout_table]}
+      - {id: inverse, topic: MOD, points: [2, 2, 3], methods: [mod.inverse_euclid]}
+      - {id: congruence, topic: MOD, points: [3, 3, 4], methods: [mod.linear_congruence]}
+      - {id: several, topic: MOD, points: [3, 4, 5], methods: [mod.solution_count], optional: true}
+  vector_space_intro:
+    title: Lineare Algebra
+    role: compact_tasks
+    scenarios: [la_covered_only]
+    historical: [{item: MT-2024-06-17/2, relation: format_only, note: Synthetic vector space intro}, {item: MT-2025-06-23/1, relation: format_only, note: Synthetic vector space intro}]
+    prerequisites: [LA.VEC, LA.SPACE, MOD.ARITH]
+    shared_objects: "V = Z_p^3 over K = Z_p, p in {3,5,7}; two vectors u, v written as columns"
+    dependency: "(a) and (b) compute in V; (c) builds U from u; (d) investigates a further subset W of V"
+    presentation: "vectors as columns, scalars from Z_p, componentwise operations"
+    answer_format: "column vectors with unique representatives, element list of U, decision with proof or counterexample"
+    workload: {steps: "3 components x 2 operations, p list elements, 1 subspace argument", arithmetic: "mod p, p <= 7"}
+    parameter_families: ["p in {3,5,7}", "W := {x in Z_p^3 | x_i + x_j = c} (c = 0 subspace, c != 0 not)", "W := {x | x_i * x_j = 0} (not closed)"]
+    validators: [vector arithmetic recomputed, U enumerated, subspace property by brute force over Z_p^3]
+    limitations: [Introductory vectors and subspaces only]
+    parts:
+      - {id: arithmetic, topic: LA, points: [2, 3, 3], methods: [la.vector_arithmetic]}
+      - {id: opposite, topic: LA, points: [2, 2, 3], methods: [la.axioms]}
+      - {id: multiples, topic: LA, points: [3, 3, 4], methods: [la.scalar_multiples]}
+      - {id: subset, topic: LA, points: [3, 4, 4], methods: [la.subspace_counterexample]}
+      - {id: subspace, topic: LA, points: [3, 3, 4], methods: [la.subspace_proof], optional: true}
+true_false:
+  title: Wahr/Falsch
+  role: true_false
+  historical: [{item: MT-2023-12-11/3, relation: same_grammar, note: Synthetic true false}, {item: MT-2024-12-16/4, relation: related, note: Synthetic true false}, {item: MT-2025-05-12/4, relation: same_grammar, note: Synthetic true false}, {item: MT-2026-06-15/2, relation: related, note: Synthetic true false}]
+  instruction_method: assess.true_false_justify
+  statements:
+    - {id: func_affine_bijective, topic: FUNC, methods: [func.injective_surjective], check: brute_force}
+    - {id: func_comp_surjective, topic: FUNC, methods: [func.composition], check: brute_force}
+    - {id: func_comp_injective, topic: FUNC, methods: [func.composition], check: brute_force}
+    - {id: perm_power_id, topic: PERM, methods: [perm.inverse_order], check: computed}
+    - {id: perm_self_inverse, topic: PERM, methods: [perm.inverse_order], check: computed}
+    - {id: perm_commute, topic: PERM, methods: [perm.composition], check: computed}
+    - {id: poly_root_exists, topic: POLY, methods: [poly.roots], check: brute_force}
+    - {id: poly_degree_product, topic: POLY, methods: [poly.zero_divisor_degree], check: brute_force}
+    - {id: poly_divisible_by_linear, topic: POLY, methods: [poly.tuple_division_zp], check: computed}
+    - {id: div_bezout_exists, topic: DIV, methods: [div.bezout_table], check: brute_force}
+    - {id: div_product_prime, topic: DIV, methods: [div.divisibility_reasoning], check: brute_force}
+    - {id: div_sum_rule, topic: DIV, methods: [div.divisibility_reasoning], check: brute_force}
+    - {id: mod_invertible, topic: MOD, methods: [mod.units_zero_divisors], check: brute_force}
+    - {id: mod_solution_count, topic: MOD, methods: [mod.solution_count], check: brute_force}
+    - {id: mod_power, topic: MOD, methods: [mod.power_reduction], check: computed}
+    - {id: alg_units_group, topic: ALG, methods: [alg.ring_field], check: brute_force}
+    - {id: alg_functions_monoid, topic: ALG, methods: [alg.group_investigation], check: brute_force}
+    - {id: alg_neutral_unique, topic: ALG, methods: [alg.group_theorems], check: brute_force}
+    - {id: logic_negation, topic: LOGIC, methods: [logic.quantifier_negation], check: brute_force}
+    - {id: logic_tautology, topic: LOGIC, methods: [logic.propositional], check: truth_table}
+    - {id: sets_element_subset, topic: SETS, methods: [sets.element_subset], check: computed}
+    - {id: sets_identity, topic: SETS, methods: [sets.operations], check: brute_force}
+    - {id: la_affine_line, topic: LA, methods: [la.subspace_counterexample], check: brute_force}
+    - {id: la_scalar_zero, topic: LA, methods: [la.axioms], check: brute_force}
+    - {id: la_multiples_count, topic: LA, methods: [la.scalar_multiples], check: brute_force}
+    - {id: la_union, topic: LA, methods: [la.subspace_counterexample], check: brute_force}
+  conflicts: [[mod_invertible, alg_units_group]]
+  avoided_historical_forms: [See the synthetic originality registry]
+proof_critique:
+  title: Beweis
+  role: proof_critique
+  historical: [{item: MT-2024-06-17/4, relation: same_grammar, note: Synthetic proof critique}, {item: MT-2025-05-12/1, relation: related, note: Synthetic proof critique}, {item: MT-2026-06-15/4, relation: same_grammar, note: Synthetic proof critique}]
+  current: [{source: demo-slides.pdf p. 12, relation: Synthetic proof review}]
+  step_validity: >-
+    A step is 'einzeln betrachtet korrekt' iff its statement follows from the hypotheses and the statements of the
+    earlier steps it cites, taken as given (even if an earlier statement is itself wrong). Checked per step by a
+    finite-domain search for a counterexample (not a formal proof).
+  claims:
+    - {id: mod_transitive, topic: MOD, methods: [mod.congruence_reasoning], steps: 6}
+    - {id: mod_cancel_unit, topic: MOD, methods: [mod.cancellation], steps: 6}
+    - {id: mod_unit_not_zero_divisor, topic: MOD, methods: [mod.units_zero_divisors], steps: 6}
+    - {id: div_linear_combination, topic: DIV, methods: [div.divisibility_reasoning], steps: 6}
+    - {id: func_comp_injective, topic: FUNC, methods: [func.composition], steps: 6}
+  avoided_historical_forms: [See the synthetic originality registry]
+  parts:
+    - {id: evaluate, points: 3}
+    - {id: correct, points: 8}

@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+py=$(git config --local --get pye.python || echo python)
+exec "$py" -I -B tools/policy.py message "$1"

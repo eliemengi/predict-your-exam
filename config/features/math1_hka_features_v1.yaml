@@ -1,0 +1,146 @@
+# Feature-engineering configuration (Phase 3). Version-controlled; contains no exam text.
+# Changing anything here requires bumping `feature_config_version`.
+feature_config_version: 2
+feature_schema_version: 1
+taxonomy: math1_hka@1
+
+# Coarse task-type groups (only 6 historical midterms -> keep categories coarse).
+task_type_groups:
+  CALC: [COMPUTE, SOLVE_EQUATION, TABLE]
+  REASON: [CLASSIFY, EXPLAIN, TRUE_FALSE]
+  FORMAL: [FORMALIZE, CONSTRUCT]
+  PROOF: [PROOF, PROOF_CRITIQUE]
+  GRAPH: [GRAPH_SKETCH]
+
+historical:
+  exam_kinds: [midterm]      # finals are kept separate (different format, no annotations)
+  smoothing_alpha: 1.0       # Beta(1,1) prior for the smoothed occurrence rate
+  smoothing_beta: 1.0
+  recent_k: 2                # "recent" window in exams
+  half_life_exams: 2.0       # recency weighting: weight = 0.5 ** (age / half_life), age 0 = latest
+
+# Small core set for first baselines; everything else is experimental.
+feature_sets:
+  # v2: dropped redundant pairs found by the quality report (|r| > 0.95 on labelled rows):
+  # absence_streak == exams_since_last where defined; rw_rate ~ occ_rate; share_rw ~ share_mean.
+  core:
+    - hist_n_prev
+    - hist_occ_rate_smoothed
+    - hist_recent_rate
+    - hist_exams_since_last
+    - hist_share_mean
+    - hist_share_mean_cond
+    - ctx_is_ws
+    - ctx_is_resit
+  experimental:
+    - hist_prev_count
+    - hist_rw_rate
+    - hist_absence_streak
+    - hist_share_rw
+    - hist_occ_rate
+    - hist_same_term_n
+    - hist_same_term_rate
+    - hist_presence_streak
+    - hist_days_since_last
+    - hist_recent_minus_long
+    - hist_share_median
+    - hist_share_min
+    - hist_share_max
+    - hist_share_std
+    - hist_share_last
+    - hist_vehicle_rate
+    - ctx_author_stated
+    - cur_regular_n
+    - cur_supplementary_n
+    - cur_weeks_n
+    - cur_lecture_units_n
+    - cur_lecture_pages
+    - cur_exam_statements_n
+    - cur_struct_recurrence_n
+    - cur_legacy_overlap_n
+
+# Synthetic teaching sequence for the example profile.
+lecture_unit_topics:
+  2: [LOGIC, SETS]
+  3: [SETS]
+  4: [REL]
+  5: [LOGIC, PROOF]
+  6: [COMB]
+  7: [TRANSFORM]
+  8: [DIV]
+  9: [DIV, MOD]
+  10: [MOD]
+  11: [ALG]
+  12: [MOD, ALG]
+  13: [FUNC]
+  14: [FUNC, PERM]
+  15: [PERM]
+  16: [POLY]
+  17: [POLY]
+  18: [ALG, POLY]
+  19: [LA]
+
+# Exercise title rules (regex, case-insensitive) -> coarse topics. All matching rules apply.
+# Rules carry generic mathematical terms only. Unmatched titles fall back to descriptor tags.
+exercise_title_rules:
+  - {pattern: "aussagenlogik|boolesche|demorgan|wahrheitstafel", topics: [LOGIC]}
+  - {pattern: "prädikatenlogik", topics: [LOGIC]}
+  - {pattern: "mengenlehre|mengenoperation|teilmenge|potenzmenge", topics: [SETS]}
+  - {pattern: "relation", topics: [REL]}
+  - {pattern: "^(lineare|quadratische) gleichungen$|ungleichung|beträge|von gleichungen", topics: [TRANSFORM]}
+  - {pattern: "beweis", topics: [PROOF]}
+  - {pattern: "zahlentheorie", topics: [DIV]}
+  - {pattern: "^summen|fakultät|binomial", topics: [COMB]}
+  - {pattern: "teiler|ggt|euklid|bezout|division mit rest|primfaktor", topics: [DIV]}
+  - {pattern: "restklass|modulo|multiplikationstafel|invers.*element|fermat|isbn|invertierbar", topics: [MOD]}
+  - {pattern: "funktion|abbildung|verkettung", topics: [FUNC]}
+  - {pattern: "permutation|zyklen|transposition", topics: [PERM]}
+  - {pattern: "gruppe|halbring|\\bringe?\\b|\\bkörpers?\\b|eigenschaften von operationen|distributivgesetz|minimale größe|positive brüche", topics: [ALG]}
+  - {pattern: "polynom|horner|nullstellen|irreduzib|r\\[x\\]", topics: [POLY]}
+
+# Structural descriptor tags: regex over normalised text (lower case, whitespace collapsed).
+# Each tag maps to a coarse topic (or null for topic-neutral task-structure tags).
+descriptors:
+  gcd: {pattern: "ggt|größte[rn]? gemeinsame[rn]? teiler", topic: DIV}
+  bezout: {pattern: "bezout|linearkombination aus den argumenten|erweitert\\w* euklid", topic: DIV}
+  divisors: {pattern: "teiler-?menge|teiler\\b|primzahl|primfaktor", topic: DIV}
+  residue_notation: {pattern: "restklass|\\bz_?\\{?\\d+\\}?|mod\\s*\\d+|modulo", topic: MOD}
+  linear_congruence: {pattern: "(lösungen|löse\\w*).{0,80}gleichung|\\[\\d+\\]\\s*[⊙·]\\s*[xyz]", topic: MOD}
+  modular_power: {pattern: "\\^\\{?\\d{3,}|potenzieren mit restklassen|fermat", topic: MOD}
+  inverse_element: {pattern: "invers", topic: null}
+  operation_table: {pattern: "multiplikationstafel|additionstafel|verknüpfungstafel", topic: MOD}
+  value_table: {pattern: "wertetabelle", topic: FUNC}
+  inj_surj_bij: {pattern: "injektiv|surjektiv|bijektiv", topic: FUNC}
+  graph_sketch: {pattern: "skizzier|graph\\w* (von|der)|graphisch dar", topic: null}
+  composition: {pattern: "verkett|∘|komposition", topic: null}
+  cycles: {pattern: "zyklen|zyklus|zerlegung in kanonische", topic: PERM}
+  permutation: {pattern: "permutation|s_\\{?\\d", topic: PERM}
+  table_notation: {pattern: "tabellenschreibweise", topic: PERM}
+  group_hierarchy: {pattern: "gruppenhierarchie|halbgruppe|monoid|neutrale\\w* element", topic: ALG}
+  ring_field: {pattern: "\\bring\\b|körper|halbring|nullteiler", topic: ALG}
+  polynomial_division: {pattern: "polynomdivision|q\\(x\\).{0,40}r\\(x\\)", topic: POLY}
+  tuple_notation: {pattern: "tupelschreibweise", topic: POLY}
+  polynomial: {pattern: "polynom", topic: POLY}
+  roots: {pattern: "nullstelle|linearfaktor|horner", topic: POLY}
+  predicate_logic: {pattern: "prädikat|∀|∃|quantor", topic: LOGIC}
+  propositional_logic: {pattern: "aussagenlogik|wahrheitstafel|tautologie|⇒|⇔", topic: LOGIC}
+  negation: {pattern: "negation|verneinung|¬", topic: LOGIC}
+  set_operations: {pattern: "∩|∪|\\\\setminus|potenzmenge|teilmenge|⊆", topic: SETS}
+  vectors: {pattern: "vektor|skalarprodukt|kreuzprodukt|norm\\b", topic: LA}
+  linear_independence: {pattern: "linear (un)?abhängig|basis|span|dimension|unterraum", topic: LA}
+  matrix: {pattern: "matrix|matrizen", topic: LA}
+  proof: {pattern: "zeigen sie|beweisen sie|beweis", topic: PROOF}
+  proof_critique: {pattern: "fehlersuche|beweisvorschlag|korrigieren sie den beweis|beweisschritte", topic: PROOF}
+  true_false: {pattern: "wahr oder falsch|wahr/falsch|zutreffend|☐ wahr", topic: null}
+  justification: {pattern: "begründ|mit rechnung|rechenweg", topic: null}
+
+# Exam-related statements in current teaching material ("klausurrelevant" etc.).
+# Counted with provenance only; the text is untrusted and never acted upon.
+exam_statement_pattern: "klausurrelevant|prüfungsrelevant|kommt in der klausur|in der klausur|im midterm|midterm-relevant|nicht klausurrelevant"
+
+similarity:
+  near_identical_cosine: 0.90
+  same_structure_jaccard: 0.60
+  shared_concept_min_tags: 1
+  lexical_cosine: 0.30
+  supplementary_dedup_cosine: 0.80

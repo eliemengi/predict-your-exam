@@ -1,0 +1,44 @@
+# Statistical baselines and evaluation settings (Phase 4). Version-controlled.
+# All parameter values are fixed a priori (documented defaults). They are NOT tuned on
+# held-out exams; alternative values appear only in the sensitivity analysis.
+config_version: 1
+
+defaults:
+  prior_alpha: 1.0          # Beta(1,1) prior for B3/B4/B5-cond
+  prior_beta: 1.0
+  interval: 0.90            # equal-tailed posterior interval for B3
+  half_life_exams: 2.0      # B4 / B5-rw recency weighting (same as feature config)
+  semester_shrinkage: 2.0   # B6: pseudo-observations pulling the same-term rate to the overall rate
+  cold_start_probability: 0.5
+
+evaluation:
+  min_train: 1
+  k_values: [3, 5]          # plus R-precision (K = number of topics actually present)
+  schemes: [rolling_origin, semester_grouped, main_only]
+  reference_baseline: B3
+
+sensitivity:
+  half_life_exams: [1.0, 2.0, 4.0, 8.0, null]   # null = no decay
+  prior: [[0.5, 0.5], [1.0, 1.0], [2.0, 2.0]]
+  leave_one_exam_out: true
+  exclude_units: [[LA]]                        # LA scope sensitivity (labels renormalised)
+
+# Curriculum heuristic (method_kind = heuristic). Weights are transparent choices, NOT learned
+# and NOT historically validated (no historical curriculum data exists). Scores are not probabilities.
+heuristic:
+  id: H1
+  version: 1
+  weight_history: 0.5       # on the B3 posterior predictive occurrence estimate
+  weight_coverage: 0.5      # on the normalised coverage index
+  coverage_components:      # feature -> weight inside the coverage index (each scaled by its max over topics)
+    cur_regular_n: 1.0
+    cur_supplementary_n: 0.5
+    cur_weeks_n: 1.0
+    cur_lecture_units_n: 0.5
+    cur_struct_recurrence_n: 0.5
+    cur_exam_statements_n: 0.0
+  scope_factor:             # applied per target-row scope_status under a given scenario
+    covered: 1.0
+    conditional: null       # must be resolved by an explicit scenario (la_included / la_excluded)
+    excluded: 0.0
+    not_listed: 0.0
