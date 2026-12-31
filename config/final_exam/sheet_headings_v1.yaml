@@ -1,0 +1,18 @@
+# Example mapping of task headings on exercise sheets to planning units (first match wins). It uses generic subject terms.
+# Headings that match nothing stay unmapped and are reported; they are never counted as a topic.
+mapping_id: sheet_headings
+version: 1
+units: math1_final_units@1
+patterns:
+  - {unit: POLY, pattern: 'Polynom|Horner|Nullstelle'}
+  - {unit: ALG, pattern: 'Grupp(e|en)|Halbring|Ringe|Körper'}
+  - {unit: PERM, pattern: 'Permutation|Zyklen'}
+  - {unit: NUMBER, pattern: 'Restklass|Teiler|ggT|Bezout|Primfaktor|Modulo|Euklid'}
+  - {unit: LA.EIGEN, pattern: 'Eigenwert|Diagonalis'}
+  - {unit: LA.DET, pattern: 'Determinant'}
+  - {unit: LA.MAP, pattern: 'Abbildungsmatri|[Ll]ineare[rn]? Abbildung|Affine Abbildung'}
+  - {unit: LA.MAT, pattern: 'Matri[xz]'}
+  - {unit: LA.LGS, pattern: 'LGS|Gleichungssystem|Gauß|Rang'}
+  - {unit: LA.VEC, pattern: 'Vektor|Unterr|Skalarprodukt|Kreuzprodukt|Ebenen|Spann|Basis|Basen'}
+  - {unit: FUNC, pattern: 'Funktion|Abbildung'}
+  - {unit: BASICS, pattern: 'Aussagenlogik|Prädikaten|Menge|Relation|Äquivalenz|Beweis|Fakultät|Binomial|Gleichung'}

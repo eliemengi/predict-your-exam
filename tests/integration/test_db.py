@@ -128,3 +128,25 @@ def test_model_registry_columns(db_engine):
         got = s.get(m.Experiment, exp.id)
         assert got.method_kind == "statistical" and got.environment == {"scikit-learn": "x"}
         s.rollback()
+
+
+def test_course_import_on_the_server(db_engine, tmp_path):
+    """Migration 0005: the import of a synthetic course works on PostgreSQL and is repeatable. Nothing is kept."""
+    from exampredict.backend import courses as K
+    from exampredict.backend.service import Backend
+    from exampredict.coursemodel import backtest as B
+    from exampredict.db import course_import as D
+    from exampredict.db import course_models as T
+    from tests.unit.coursemodel_synth import make_course
+
+    B.run(make_course(tmp_path))
+    b = Backend(courses=K.load_courses(tmp_path / "config", tmp_path / "data/courses", tmp_path))
+    b.train("synth")
+    with Session(db_engine) as s:
+        n = D.import_course(s, b, "synth", "pytest")
+        assert n == D.dry_run(b, "synth") and D.import_course(s, b, "synth", "pytest") == {}
+        s.add(T.CourseScope(course_id=s.scalar(select(T.BackendCourse.id).where(T.BackendCourse.key == "synth")), name="n", version=1,
+                            purpose="other", created_at="", sha256="0", request={}, catalogue={}))
+        with pytest.raises(IntegrityError):
+            s.flush()
+        s.rollback()

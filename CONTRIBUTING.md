@@ -33,7 +33,11 @@ Keep shared methods consistent across registry versions. When a target example c
 
 - The database loader starts with an empty list of personal teaching assignments. Target examples omit names and use a placeholder record. Two sanitised snapshots replace private target history. The legacy hash in the feature loader and its trackability fixture refer to the public snapshot.
 - Instructor-format evidence is represented by example entries. A generic German proof label replaces private phrasing in the registry, reports and matching UTF-8 test fixtures. Development-session references were removed from comments and docstrings. The statistical and generator algorithms are unchanged.
-- The private inventory and seven corpus-dependent integration modules remain outside this distribution. Existing unit and database tests are retained. The demo adds a separate synthetic integration test. Some legacy commands require a matching inventory, source documents, annotations, frozen results or an external renderer.
+- The final-examination profile uses invented exam dates, unit titles, publication dates and a placeholder evaluation run. The examiner is unset. Era names such as `current_a` and `legacy_a` and the fold names in the protocols are placeholders for your own corpus. The heading map for exercise sheets contains generic subject terms.
+- Prompts of the final-examination task forms that were close to source material have independent wording. Parameters, solutions, scoring and checks are unchanged.
+- Theoretical and Technical Computer Science 1 are included as code only. Their course entries, corpora, labels, scopes, models and generated papers stay in the private store. The tests use a synthetic course.
+- Development notes and decision records stay in the private repository. Evaluation protocols omit remarks about the private corpora. Their parameters and selection rules are unchanged.
+- The private inventory and nine corpus-dependent integration modules remain outside this distribution. Existing unit and database tests are retained. The demo adds a separate synthetic integration test. Some legacy commands require a matching inventory, source documents, annotations, frozen results or an external renderer.
 - The Compose project, service settings and storage are isolated from persistent installations. The repository adds release checks and documentation. No private Git objects or forecasts are needed for the demo.
 
 The project is licensed under the GNU AGPLv3. Do not assume permission to redistribute materials.

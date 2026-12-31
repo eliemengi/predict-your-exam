@@ -11,6 +11,8 @@ from exampredict.course.practice.texdoc import PREAMBLE, esc, fill
 
 UNOFFICIAL = "Inoffizielle Probeklausur"
 LEVEL_DE = {"exact": "exakt geprüft (unabhängiger Prüfalgorithmus)",
+            "bounded": "unabhängig geprüft; Sprachgleichheit nur für alle Wörter bis zu einer festen Länge (allgemein "
+                       "unentscheidbar)",
             "template_certified": "Beweisvorlage (Stufe template): die Instanzbedingungen sind zertifiziert, "
                                   "der Beweistext selbst ist eine Vorlage und gilt nicht als verifiziert"}
 SOLUTION_MARKERS = ("Lösungsvorschlag", "Bewertungshinweis", "Bewertung:", "Validierung:")

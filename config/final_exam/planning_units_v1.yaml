@@ -1,0 +1,19 @@
+# Planning units of the Mathematics 1 final examination: the level on which point shares are estimated and practice
+# exams are planned. Declare them before a backtest is run.
+# Every taxonomy code belongs to exactly one unit; the taxonomy itself (math1_hka@1) is unchanged.
+units_id: math1_final_units
+version: 1
+taxonomy: math1_hka@1
+units:
+  BASICS: {title_de: "Logik, Mengen, Relationen, Beweise, Kombinatorik", codes: [LOGIC, SETS, REL, TRANSFORM, PROOF, COMB]}
+  NUMBER: {title_de: "Teilbarkeit und Restklassen", codes: [DIV, MOD]}
+  FUNC: {title_de: "Funktionen", codes: [FUNC]}
+  PERM: {title_de: "Permutationen", codes: [PERM]}
+  ALG: {title_de: "Algebraische Strukturen", codes: [ALG]}
+  POLY: {title_de: "Polynome", codes: [POLY]}
+  LA.VEC: {title_de: "Vektoren und Vektorräume", codes: [LA.VEC, LA.SPACE]}
+  LA.MAP: {title_de: "Lineare und affine Abbildungen", codes: [LA.MAP]}
+  LA.MAT: {title_de: "Matrizenrechnung", codes: [LA.MAT]}
+  LA.LGS: {title_de: "Lineare Gleichungssysteme", codes: [LA.LGS]}
+  LA.DET: {title_de: "Determinanten", codes: [LA.DET]}
+  LA.EIGEN: {title_de: "Eigenwerte und Diagonalisierung", codes: [LA.EIGEN]}

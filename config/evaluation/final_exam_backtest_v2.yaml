@@ -1,0 +1,56 @@
+# Example backtest protocol of the final-exam pipeline, version 2: dated exercise sheets and further candidate models.
+# Era names and folds are placeholders for your own corpus.
+# A change needs a new file and version; results of different versions are never pooled. Labels are proposals until a
+# human verifies them, so every result is retrospective and PROVISIONAL.
+# The temporal test takes no part in any selection.
+protocol_id: final_exam_backtest
+version: 2
+units: config/final_exam/planning_units_v1.yaml
+baselines: config/baselines/baselines_v1.yaml
+ml: config/ml/ml_v1.yaml
+sheet_headings: config/final_exam/sheet_headings_v1.yaml
+
+current_eras: [current_a, current_b]
+legacy_eras: [legacy_a]
+occurrence_only_eras: [legacy_b]        # no points printed; used for the relevance analysis, never for shares
+pools: [current, all]
+era_prior: {prior_exams: 2.0, half_life_exams: 2.0}
+
+# New candidates; every parameter is fixed here, none is tuned on a fold.
+candidates:
+  # weight of the legacy mean chosen inside the training exams (forward chaining); default until 3 current exams exist
+  eb_prior: {grid: [0.0, 0.5, 1.0, 2.0, 4.0, 8.0], default: 2.0, min_current: 3}
+  # legacy exams weighted by their similarity to the current mean: w = exp(-rate * TVD), at most `cap` exams in total
+  similarity: {rate: 10.0, cap: 2.0}
+  # curriculum evidence: share of the exercise tasks per unit on sheets dated before the exam, worth `weight_exams` exams
+  exercise: {weight_exams: 1.0}
+  # ML: weights of simple estimates learned from all earlier exams of all eras (ridge towards equal weights)
+  stack: {ridge: 1.0, min_history: 2, half_life_exams: 2.0}
+  # occurrence: legacy rate as a prior worth `prior_exams` exams
+  occurrence_prior: {prior_exams: 2.0}
+  # ML, occurrence: logistic regression on era-local history features, trained on all eras
+  occurrence_logit: {C: 1.0, min_history: 2, half_life_exams: 2.0}
+
+development_folds: [KL-SS2024, KL-WS2024/25, KL-SS2025, KL-WS2025/26]
+temporal_test: KL-SS2026
+legacy_check: {era: legacy_a, min_train: 4}
+
+k_values: [3, 5]
+primary_metric: {share: share_tvd, occurrence: brier}
+log_loss_clip: 0.01
+
+# A challenger replaces the default only if its mean is better by `margin` and it wins `min_wins` development folds and
+# is not worse than the default's legacy counterpart. A method that cannot be tested inside one era (counterpart null)
+# must win every development fold. The same rule applies to point shares and to occurrence.
+selection:
+  default: B5-mean@current
+  min_wins: 3
+  margin: 0.01
+  legacy_counterpart: {B5-rw: B5-rw, B5-cond: B5-cond, ML4-share: ML4-share, B1: B1, B0: B0, B5-median: B5-median,
+                       S-stack: S-stack}
+occurrence_selection:
+  default: B3@current
+  min_wins: 3
+  margin: 0.01
+  legacy_counterpart: {B1: B1, B2: B2, B4: B4, B6: B6, ML1-freq: ML1-freq, ML1-recency: ML1-recency, ML1-core: ML1-core,
+                       ML1-core+topic: ML1-core+topic, ML2-tree: ML2-tree, ML3-eb: ML3-eb, O-logit: O-logit}

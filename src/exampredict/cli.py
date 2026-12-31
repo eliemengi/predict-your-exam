@@ -37,6 +37,19 @@ def _cmd_db_load(_: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_db_import(args: argparse.Namespace) -> int:
+    from exampredict.backend.contracts import BackendError
+    from exampredict.db.course_import import command
+
+    try:
+        rows = command(args.course, args.dry_run, args.workspace)
+    except BackendError as e:
+        print(f"error: {e}")
+        return 2
+    print("dry run, nothing stored" if args.dry_run else "stored", "- new rows:", rows or "none")
+    return 0
+
+
 def _cmd_validate(args: argparse.Namespace) -> int:
     from exampredict.validation import run_checks, write_report
 
@@ -1267,6 +1280,11 @@ def main(argv: list[str] | None = None) -> int:
     i.set_defaults(fn=_cmd_ingest)
     sub.add_parser("db-health", help="check PostgreSQL connectivity").set_defaults(fn=_cmd_db_health)
     sub.add_parser("db-load", help="(re)load derived data into PostgreSQL").set_defaults(fn=_cmd_db_load)
+    di = sub.add_parser("db-import", help="copy the records of a backend course into PostgreSQL (append-only)")
+    di.add_argument("course")
+    di.add_argument("--dry-run", action="store_true", help="import into an in-memory database and print the row counts")
+    di.add_argument("--workspace", default="local")
+    di.set_defaults(fn=_cmd_db_import)
     v = sub.add_parser("validate", help="validate corpus against expected metadata")
     v.add_argument("--no-hash", action="store_true", help="skip re-hashing source files")
     v.set_defaults(fn=_cmd_validate)
@@ -1407,6 +1425,13 @@ def main(argv: list[str] | None = None) -> int:
 
     _add_ml_parser(sub)
     _add_backtest_parser(sub)
+    from exampredict.finalexam.cli import add_parser as _add_final_parser
+
+    _add_final_parser(sub)
+    from exampredict.backend.cli import add_parser as _add_backend_parser
+    _add_backend_parser(sub)
+    from exampredict.coursemodel.cli import add_parser as _add_course_exam_parser
+    _add_course_exam_parser(sub)
 
     ex = sub.add_parser("expert", help="record an independent expert assessment (before any target prediction)")
     esub = ex.add_subparsers(dest="ecmd", required=True)

@@ -1,0 +1,37 @@
+# Example backtest protocol of the final-exam pipeline. Era names and folds are placeholders for your own corpus.
+# A change needs a new file and version; results of different versions are never pooled. Labels are proposals until a
+# human verifies them, so every result is retrospective and PROVISIONAL.
+# The temporal test takes no part in any selection.
+protocol_id: final_exam_backtest
+version: 1
+units: config/final_exam/planning_units_v1.yaml
+baselines: config/baselines/baselines_v1.yaml
+ml: config/ml/ml_v1.yaml                # fixed hyperparameters; nothing is tuned here
+
+# Exams of the present course and older exams by other examiners.
+current_eras: [current_a, current_b]
+legacy_eras: [legacy_a]
+
+# Training pools. `current` = only exams of the present course; `all` = legacy exams as additional evidence.
+pools: [current, all]
+
+# Statistical model for the change of the examiner: the legacy mean share enters as a prior worth `prior_exams`
+# current exams (fixed a priori): share = (prior_exams * legacy_mean + sum(current)) / (prior_exams + n_current).
+era_prior: {prior_exams: 2.0, half_life_exams: 2.0}
+
+development_folds: [KL-SS2024, KL-WS2024/25, KL-SS2025, KL-WS2025/26]
+temporal_test: KL-SS2026                # evaluated once, reported, never used for a choice
+# Second, larger check of the METHODS (not of the content): rolling origin inside the legacy era.
+legacy_check: {era: legacy_a, min_train: 4}
+
+k_values: [3, 5]
+primary_metric: {share: share_tvd, occurrence: brier}
+
+# Choice of the production method for point shares.
+selection:
+  default: B5-mean@current              # simplest defensible method
+  # a challenger replaces the default only if it has the lower mean TVD over the development folds, wins at least
+  # `min_wins` of them, and is not worse than the plain mean in the legacy check (by its within-era counterpart)
+  min_wins: 3
+  legacy_counterpart: {B5-rw: B5-rw, B5-cond: B5-cond, ML4-share: ML4-share, E-prior: B5-mean, E-prior-rw: B5-rw,
+                       B5-mean: B5-mean, B1: B1, B0: B0, B5-median: B5-median}

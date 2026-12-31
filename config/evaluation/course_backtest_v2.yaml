@@ -1,0 +1,48 @@
+# Backtest protocol for courses with segmented past papers (exampredict.coursemodel), version 2.
+# The file names no course: folds follow from rules, not from a list of papers.
+# A change needs a new file and version; results of different versions are never pooled. Labels are proposals until a
+# human verifies them, so every result is retrospective and PROVISIONAL.
+#
+# New in version 2: the candidate `reuse_source`, which models the source of a repeated task. It was added after a
+# retrospective look at results of version 1, so it stays a retrospective finding until a later paper confirms it.
+protocol_id: course_backtest
+version: 2
+baselines: config/baselines/baselines_v1.yaml
+ml: config/ml/ml_v1.yaml
+
+# The current era is the era of the latest paper. Development folds: every paper of the current era that has at least
+# `min_current` earlier papers of that era. The latest paper is the temporal test: reported, never used for a choice.
+min_current: 1
+temporal_test: latest
+legacy_check: {min_train: 4}                     # the same methods inside the older era
+pools: [current, all]
+label_kinds: [unit, method]                      # topics and task families are evaluated separately
+
+era_prior: {prior_exams: 2.0, half_life_exams: 2.0}
+candidates:
+  eb_prior: {grid: [0.0, 0.5, 1.0, 2.0, 4.0, 8.0], default: 2.0, min_current: 3}
+  similarity: {rate: 10.0, cap: 2.0}
+  exercise: {weight_exams: 1.0}                  # also used for the pages of the script
+  stack: {ridge: 1.0, min_history: 2, half_life_exams: 2.0}
+  occurrence_prior: {prior_exams: 2.0}
+  occurrence_logit: {C: 1.0, min_history: 2, half_life_exams: 2.0}
+lag_kernel: {rate: 10.0, prior_pairs: 2.0}       # cyclic reuse of older papers
+
+# repeated tasks: distance to the source learned from the last `window` training papers (weights halve every
+# `half_life_exams` papers, Gaussian of `bandwidth` papers); `repeat_again`: weight of a task that was already repeated;
+# `prior_exams`: shrinks the expected repeated share. Fixed before the first run, not tuned.
+reuse_source: {window: 6, half_life_exams: 4.0, bandwidth: 2.0, repeat_again: 0.25, prior_exams: 1.0}
+
+k_values: [3, 5]
+primary_metric: {share: share_tvd, occurrence: brier}
+log_loss_clip: 0.01
+
+# A challenger replaces the default only if its mean is better by `margin`, it wins at least `min_win_share` of the
+# development folds and it is not worse than the default inside the older era. A method that cannot be tested there
+# must win `min_win_share_untested` of the folds.
+selection: {default: B5-mean@all, margin: 0.01, min_win_share: 0.6, min_win_share_untested: 0.75}
+occurrence_selection: {default: B3@all, margin: 0.01, min_win_share: 0.6, min_win_share_untested: 0.75}
+
+# Each ablation compares two fixed methods on the development folds. The interval is a bootstrap over the folds; it
+# describes the spread, it is no significance test.
+ablation_bootstrap: {resamples: 5000, seed: 0}

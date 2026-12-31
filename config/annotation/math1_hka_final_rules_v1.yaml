@@ -1,0 +1,99 @@
+# Rule set of the local annotation engine for final examinations in Mathematics 1. No exam text.
+#
+# The midterm rules (math1_hka_rules_v1.yaml) stay unchanged. The number-theory, function, permutation and polynomial
+# rules are shared; the linear-algebra part is refined. The pipeline passes the task title as part of the stem (half weight).
+#
+# Limitation: the rules were written with knowledge of exams of this type. Agreement with label proposals is IN-SAMPLE
+# and says nothing about accuracy.
+rules_id: math1_hka_final_rules
+version: 1
+taxonomy: math1_hka@1
+stem_weight: 0.5           # matches in the task stem count half (context, not the asked operation)
+# Topic rules: fine topic, pattern, weight (2 = specific term, 1 = generic term).
+# role: primary_or_vehicle (default) | vehicle_only (adopted PROOF_LABELLING: proof is a task type)
+topics:
+  - {topic: LOGIC.PROP, weight: 2, pattern: "aussagenlogik|wahrheitstafel|tautologie|kontradiktion|aussage a\\b.{0,40}wahr"}
+  - {topic: LOGIC.PRED, weight: 2, pattern: "prädikat|∀|∃|quantor"}
+  - {topic: SETS.OPS, weight: 1, pattern: "∩|∪|\\\\setminus|mächtigkeit|vereinigung|schnittmenge|differenzmenge|kartesisch"}
+  - {topic: SETS.POWER, weight: 2, pattern: "potenzmenge|teilmengen"}
+  - {topic: REL.EQUIV, weight: 2, pattern: "relation\\b|äquivalenzrelation|reflexiv|transitiv|ordnungsrelation"}
+  - {topic: TRANSFORM, weight: 2, pattern: "ungleichung|beträge? von|\\|x\\s*[-+]|lösungsmenge der gleichung"}
+  - {topic: PROOF.METHOD, weight: 2, role: vehicle_only, pattern: "vollständige induktion|induktionsanfang|widerspruchsbeweis|beweisvorschlag|beweisschritte|korrigieren sie den beweis"}
+  - {topic: COMB, weight: 2, pattern: "fakultät|binomialkoeffizient|\\d+\\s*!|∑"}
+  - {topic: DIV.BASIC, weight: 1, pattern: "teiler-?menge|primzahl|primfaktor|teilbar"}
+  - {topic: DIV.GCD, weight: 2, pattern: "ggt|größte\\w* gemeinsame\\w* teiler|euklidische\\w* algorithmus"}
+  - {topic: DIV.BEZOUT, weight: 3, pattern: "erweitert\\w* euklid|linearkombination aus den argumenten|bezout|vielfachsumme"}
+  - {topic: MOD.ARITH, weight: 1, pattern: "restklass|≡|\\bmod\\b|modulo|z_\\{\\d+\\}"}
+  - {topic: MOD.ARITH, weight: 2, pattern: "(multiplikations|additions)tafel (für|von) z|additions- und multiplikationstafel für z"}
+  - {topic: MOD.INV, weight: 2, pattern: "nullteiler|z\\^\\{∗\\}|einheitengruppe|multiplikative\\w* gruppe|bruch-ausdruck|inverse\\w* restklasse|multiplikativ\\w* invers"}
+  - {topic: MOD.LINEQ, weight: 2, pattern: "\\[\\d+\\]\\s*⊙\\s*\\(?[xyz]|⊙\\s*[xyz]\\)|kongruenz"}
+  - {topic: MOD.POW, weight: 3, pattern: "\\^\\{\\d{3,}\\}|fermat|potenzieren mit restklassen"}
+  - {topic: FUNC.DEF, weight: 2, pattern: "wertetabelle|definitionsbereich|wertebereich|bildbereich|funktionsgraph|graph der funktion|graphisch dar|skizzieren sie den graph"}
+  - {topic: FUNC.PROP, weight: 2, pattern: "injektiv|surjektiv|bijektiv|abbildungseigenschaft"}
+  - {topic: FUNC.COMP, weight: 2, pattern: "komposition|verkettung|umkehrfunktion|h\\^\\{−\\}"}
+  - {topic: PERM.NOTATION, weight: 2, pattern: "zyklen|zyklus|zyklenzerlegung|kanonische\\w* zerlegung|tabellenschreibweise von σ|s_\\{\\d\\}"}
+  - {topic: PERM.NOTATION, weight: 1, pattern: "permutation"}
+  - {topic: PERM.NOTATION, weight: 3, pattern: "graph\\w* von σ"}
+  - {topic: PERM.OPS, weight: 2, pattern: "σ\\s*[◦∘]\\s*σ|σ\\^\\{\\d|τ_\\{|transposition|inverse von σ|\\(σ\\^"}
+  - {topic: ALG.HIER, weight: 2, pattern: "gruppenhierarchie|halbgruppe|monoid|gruppeneigenschaft|neutrale\\w* element|untergruppe"}
+  - {topic: ALG.HIER, weight: 1, pattern: "\\bgruppe\\b|assoziativ|kommutativ|abelsch|verknüpfung"}
+  - {topic: ALG.RING, weight: 2, pattern: "\\bring(e|en)?\\b|körper|halbring|reelle zahlen\\?"}
+  - {topic: ALG.RING, weight: 3, pattern: "(ist|wäre|sind) .{0,60}\\b(ein|kein)\\w* (ring|körper|halbring)\\b"}
+  - {topic: POLY.ARITH, weight: 2, pattern: "tupel(schreibweise|notation)|probe|proberechnung|ausgeschrieben\\w* potenzen|x-potenzen"}
+  - {topic: POLY.ARITH, weight: 1, pattern: "polynom"}
+  - {topic: POLY.DIV, weight: 3, pattern: "polynomdivision|restpolynom|quotienten-? und rest"}
+  - {topic: POLY.ROOTS, weight: 3, pattern: "nullstelle|linearfaktor|horner|irreduzib"}
+  - {topic: REL.EQUIV, weight: 2, pattern: "relationen|ordnungsrelation|symmetrisch\\w*\\?|reflexiv"}
+  - {topic: COMB, weight: 3, pattern: "kombinatorik|binomialkoe|möglichkeiten|wie ?viele verschiedene|variation|kombination(en)? (mit|ohne)|mit wiederholung"}
+  - {topic: FUNC.PROP, weight: 2, pattern: "injektiv|surjektiv|bijektiv"}
+  - {topic: FUNC.COMP, weight: 3, pattern: "umkehrfunktion|umkehrabbildung|verkettete abbildung"}
+  - {topic: POLY.ARITH, weight: 3, pattern: "interpolation|messreihe|polynomring|f_\\{\\d\\}\\s*\\[x\\]"}
+  - {topic: POLY.ROOTS, weight: 3, pattern: "hornerschema"}
+  - {topic: ALG.HIER, weight: 3, pattern: "gruppenhierarchie|untergruppe|neutrales element|neutrale element|inverse element|abelsch|gruppenopera"}
+  - {topic: ALG.RING, weight: 2, pattern: "q\\(\\s*√|körpererweiterung"}
+  - {topic: LA.VEC, weight: 2, pattern: "skalarprodukt|kreuzprodukt|vektorprodukt|normalenvektor|senkrecht|euklidische\\w* norm|orthogonal sind|normieren|länge (des|der) \\w*vektor|winkel zwischen|projektion|dreieck"}
+  - {topic: LA.SPACE, weight: 3, pattern: "linear (un)?abhängig|linear un-|basis (des|eines|für)|unterraum|untervektorraum|dimension hat der vektorraum|bildet .{0,40}einen vektorraum"}
+  - {topic: LA.SPACE, weight: 1, pattern: "vektorraum|linearkombination|aufgespannt|dimension"}
+  - {topic: LA.MAT, weight: 1, pattern: "matrix|matrizen"}
+  - {topic: LA.MAT, weight: 3, pattern: "matrixprodukt|matrizenpro|inverse\\w* matrix|invertieren sie|invertierbar|matrix zu \\w+\\b.{0,20}invers|berechnen sie (die matrix )?[a-z] · [a-z]|das produkt [a-z] · [a-z]|s\\^\\{−\\}"}
+  - {topic: LA.MAP, weight: 3, pattern: "lineare\\w* (abbildung|funktion)|affine\\w*|abbildungsmatri|homogene\\w* (koordinate|einbettung)|rotation|translation|drehwinkel|kern der|funktion \\w+ linear|abbildung linear"}
+  - {topic: LA.LGS, weight: 3, pattern: "gleichungssystem|gleichungssy|\\blgs\\b|gauß|gauÿ|zeilenstufenform|lösungsraum|freie\\w* variable|regel von cramer|\\brang\\b"}
+  - {topic: LA.DET, weight: 3, pattern: "determinante|\\bdet\\b|laplace|sarrus|regel von cramer"}
+  - {topic: LA.EIGEN, weight: 4, pattern: "eigenwert|eigenvektor|eigenraum|eigenräume|diagonalisier|charakteristische\\w* polynom|vielfachheit|diagonalmatrix"}
+
+# Convention adapters: deterministic encodings of the adopted conventions
+# (config/annotation/conventions_v1.yaml). They fire on the sub-part text (stem as context).
+conventions:
+  - {convention: PERMUTATION_CHECK, primary: FUNC.PROP, vehicles: [PERM.NOTATION],
+     all: ["permutation", "\\?|begründen sie, dass|klasse von funktionen"], none: ["zyklenzerlegung von σ|tabellenschreibweise von σ"]}
+  - {convention: RESIDUE_STRUCTURE_EQUATION, primary: MOD.LINEQ, vehicles: [ALG.HIER],
+     all: ["lösen sie die gleichung|finden sie alle elemente|für die gilt", "⊕|⊙"], stem_any: ["mod \\d|z_\\{\\d"]}
+  - {convention: GROUP_ORDER_COUNT, primary: PERM.NOTATION, vehicles: [],
+     all: ["anzahl der elemente in s_"]}
+  # RING_VS_VECTOR_SPACE: consequences of a missing field property follow the context topic
+  # (adopted exception rule); ring arithmetic carried out on linear combinations is split.
+  - {convention: RING_VS_VECTOR_SPACE, primary: POLY.DIV, vehicles: [ALG.RING],
+     all: ["polynom", "körpereigenschaft|kein\\w* körper|nicht ratsam|uneingeschränkt möglich"]}
+  - {convention: RING_VS_VECTOR_SPACE, primary: LA.SPACE, vehicles: [ALG.RING],
+     all: ["vektorraum", "rechenoperation|körpereigenschaft"]}
+  - {convention: RING_VS_VECTOR_SPACE, topics: {ALG.RING: 0.5, LA.SPACE: 0.5}, vehicles: [],
+     all: ["produkt", "linearkombination", "rechenregeln für körper"]}
+
+# Task-type rules (pattern on the sub-part text). Several may apply; at most `max_types` are kept,
+# in the order listed (more specific first).
+max_types: 2
+types:
+  - {type: PROOF_CRITIQUE, pattern: "beweisvorschlag|beweisschritte|korrigieren sie den beweis"}
+  - {type: PROOF, pattern: "zeigen sie|beweisen sie|begründen sie, dass"}
+  - {type: TRUE_FALSE, pattern: "□|☐|wahr\\W+falsch|„ja“ oder „nein“|“ja” oder “nein”|treffen die folgenden aussagen zu|sind folgende aussagen zutreffend"}
+  - {type: TABLE, pattern: "wertetabelle|tafel für|tafeln? (von|für)"}
+  - {type: GRAPH_SKETCH, pattern: "skizzier|graphisch dar"}
+  - {type: SOLVE_EQUATION, pattern: "lösen sie|lösungen|finden sie alle elemente x|für die gilt"}
+  - {type: FORMALIZE, pattern: "formulieren sie|in prädikatenlogik|formale beschreibung|tupelschreibweise für|mit ausgeschriebenen potenzen an|prädikat .{0,60} an"}
+  - {type: CONSTRUCT, pattern: "definieren sie eine|geben sie (eine|einen) .{0,80}(an|sodass|so dass)|minimale änderung"}
+  - {type: CLASSIFY, pattern: "^\\(\\w\\)\\.\\s*(ist|sind|bilden|wäre|handelt)|untersuchen sie|beurteilen sie|prüfen sie|ordnen sie|einordnen|welche der"}
+  - {type: EXPLAIN, pattern: "warum|erklären|interpretieren|welche\\w* (eigenschaft|beziehung|rechenoperation)|welchen wert"}
+  - {type: COMPUTE, pattern: "berechnen|bestimmen sie|rechnen sie|geben sie .{0,60}an|ermitteln"}
+
+# Similarity (kNN over other exams' labelled items; leave-one-exam-out)
+similarity: {ngram_min: 3, ngram_max: 5, k: 5, min_cosine: 0.30}

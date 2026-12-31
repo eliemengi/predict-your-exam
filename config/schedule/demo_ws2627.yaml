@@ -1,0 +1,9 @@
+# SYNTHETIC example data. No observations from actual exams or course documents.
+# Preliminary examination dates. A final plan replaces this file with a new version.
+schedule_version: 1
+status: preliminary
+timezone: Europe/Berlin
+exams:
+  - {module: DEMO-THEO1, name: "Theoretische Informatik 1", date: 2027-02-08, start: "10:00"}
+  - {module: DEMO-TI1, name: "Technische Informatik 1", date: 2027-02-17, start: "10:00"}
+  - {module: HKA-IWI-MATH1, name: "Mathematik 1", date: 2027-02-24, start: "10:00"}

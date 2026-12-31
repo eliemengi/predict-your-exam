@@ -1,0 +1,20 @@
+# SYNTHETIC example data. No observations from actual exams or course documents.
+# Prediction target of the final-exam pipeline (exampredict.finalexam). Separate from the midterm target.
+# Unknown values stay null.
+target_id: hka_math1_ws2627_final
+module: HKA-IWI-MATH1
+semester: WS2026/27
+exam_kind: final
+attempt: main
+exam_date: 2027-02-24
+exam_start_time: "10:00"
+exam_timezone: Europe/Berlin
+exam_date_status: preliminary          # see config/schedule/demo_ws2627.yaml
+duration_minutes: 90
+total_points: 100
+responsible_author: null
+lecturer: null
+scope:
+  confirmed: false                      # preliminary until an official statement exists
+  basis: example units published so far plus the module topics of the example profile
+  catalogue: config/scope/math1_hka_ws2627_v1.yaml

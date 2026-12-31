@@ -1,0 +1,11 @@
+# Course registration for the backend (exampredict.backend). No course content.
+course_id: math1_hka
+name: Mathematik 1
+module: HKA-IWI-MATH1
+language: de
+store: data/final_exam                    # private, git-ignored
+adapter: exampredict.finalexam.adapter:Math1Adapter
+targets:
+  # exactly one target may be active; concluded targets and everything made for them stay unchanged
+  - {path: config/targets/hka_math1_ws2627_final.yaml, state: active}
+  - {path: config/targets/hka_math1_ws2627_midterm.yaml, state: concluded}

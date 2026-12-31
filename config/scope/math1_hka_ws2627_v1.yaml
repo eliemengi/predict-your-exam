@@ -1,0 +1,84 @@
+# SYNTHETIC example data. No observations from actual exams or course documents.
+# Teaching units and concepts of the example course. `topics` are the planning groups of the final-exam pipeline.
+# `concepts` say what a task may assume; `unit` introduces the concept and `unit: null` means that it was not taught this
+# term so far. A newly published unit goes into a NEW catalogue version (`exampredict final publish-unit`).
+catalogue_id: math1_hka_ws2627
+version: 1
+module: HKA-IWI-MATH1
+semester: WS2026/27
+notes:
+  - "Unit titles, dates and evidence entries are invented examples."
+topics:
+  - {id: BASICS, name: "Logik, Mengen und Relationen"}
+  - {id: NUMBER, name: "Teilbarkeit und Restklassen"}
+  - {id: FUNC, name: "Funktionen"}
+  - {id: PERM, name: "Permutationen"}
+  - {id: ALG, name: "Algebraische Strukturen"}
+  - {id: POLY, name: "Polynome"}
+  - {id: LA.VEC, name: "Vektoren und Unterräume"}
+  - {id: LA.MAP, name: "Lineare und affine Abbildungen"}
+  - {id: LA.MAT, name: "Matrizenrechnung"}
+  - {id: LA.LGS, name: "Lineare Gleichungssysteme, Rang und Kern"}
+  - {id: LA.DET, name: "Determinanten"}
+  - {id: LA.EIGEN, name: "Eigenwerte und Diagonalisierung"}
+units:
+  - {id: "01", title: "Organisatorisches", topics: []}
+  - {id: "02", title: "Aussagen", topics: [BASICS], published_on: 2026-10-05}
+  - {id: "03", title: "Quantoren", topics: [BASICS], published_on: 2026-10-07}
+  - {id: "04", title: "Mengenlehre", topics: [BASICS], published_on: 2026-10-12}
+  - {id: "05", title: "Relationen", topics: [BASICS], published_on: 2026-10-14}
+  - {id: "06", title: "Gleichungen und Ungleichungen", topics: [BASICS], published_on: 2026-10-19}
+  - {id: "07", title: "Beweise", topics: [BASICS], published_on: 2026-10-21}
+  - {id: "08", title: "Teiler und Fakultät", topics: [BASICS, NUMBER], published_on: 2026-10-26}
+  - {id: "09", title: "Euklidischer Algorithmus", topics: [NUMBER], published_on: 2026-10-28}
+  - {id: "10", title: "Rechnen mit Resten", topics: [NUMBER], published_on: 2026-11-02}
+  - {id: "11", title: "Einheiten und Nullteiler", topics: [NUMBER], published_on: 2026-11-04}
+  - {id: "12", title: "Kleiner Satz von Fermat", topics: [NUMBER], published_on: 2026-11-09}
+  - {id: "13", title: "Abbildungen", topics: [FUNC], published_on: 2026-11-11}
+  - {id: "14", title: "Permutationen", topics: [PERM], published_on: 2026-11-16}
+  - {id: "15", title: "Gruppen", topics: [ALG], published_on: 2026-11-18}
+  - {id: "16", title: "Ringe und Körper", topics: [ALG], published_on: 2026-11-23}
+  - {id: "17", title: "Polynome", topics: [POLY], published_on: 2026-11-25}
+  - {id: "18", title: "Division von Polynomen", topics: [POLY], published_on: 2026-11-30}
+  - {id: "19", title: "Vektorräume", topics: [LA.VEC], published_on: 2026-12-02}
+  - {id: "20", title: "Skalar- und Kreuzprodukt", topics: [LA.VEC], published_on: 2026-12-07}
+  - {id: "21", title: "Lineare Abbildungen", topics: [LA.MAP, LA.MAT], published_on: 2026-12-09}
+  - {id: "22", title: "Lineare Gleichungssysteme", topics: [LA.LGS], published_on: 2026-12-14}
+concepts:
+  - {id: logic.propositional, name: "Aussagenlogik", topic: BASICS, unit: "02"}
+  - {id: logic.predicate, name: "Prädikatenlogik", topic: BASICS, unit: "03"}
+  - {id: sets, name: "Mengen und Potenzmenge", topic: BASICS, unit: "04"}
+  - {id: relations.equivalence, name: "Äquivalenzrelationen", topic: BASICS, unit: "05"}
+  - {id: proof.methods, name: "Beweismethoden", topic: BASICS, unit: "07"}
+  - {id: number.gcd, name: "ggT und euklidischer Algorithmus", topic: NUMBER, unit: "09"}
+  - {id: number.bezout, name: "Erweiterter euklidischer Algorithmus", topic: NUMBER, unit: "09"}
+  - {id: number.residue, name: "Restklassen", topic: NUMBER, unit: "10"}
+  - {id: number.inverse, name: "Inverse und Nullteiler", topic: NUMBER, unit: "11"}
+  - {id: number.fermat, name: "Kleiner Satz von Fermat", topic: NUMBER, unit: "12"}
+  - {id: func.properties, name: "Injektiv, surjektiv, bijektiv", topic: FUNC, unit: "13"}
+  - {id: perm.cycles, name: "Zyklen und Tabellenschreibweise", topic: PERM, unit: "14"}
+  - {id: perm.sign, name: "Transpositionen und Vorzeichen", topic: PERM, unit: "14"}
+  - {id: perm.powers, name: "Mehrfachausführung von Permutationen", topic: PERM, unit: "14"}
+  - {id: perm.matrix, name: "Permutationsmatrizen", topic: PERM, unit: null}
+  - {id: alg.groups, name: "Gruppen", topic: ALG, unit: "15"}
+  - {id: alg.rings, name: "Ringe und Körper", topic: ALG, unit: "16"}
+  - {id: poly.arithmetic, name: "Rechnen mit Polynomen", topic: POLY, unit: "17"}
+  - {id: poly.division, name: "Polynomdivision", topic: POLY, unit: "18"}
+  - {id: poly.roots, name: "Nullstellen und Linearfaktoren", topic: POLY, unit: "18"}
+  - {id: la.space, name: "Vektorräume und Unterräume", topic: LA.VEC, unit: "19"}
+  - {id: la.dot, name: "Skalarprodukt, Norm und Winkel", topic: LA.VEC, unit: "20"}
+  - {id: la.cross, name: "Kreuzprodukt", topic: LA.VEC, unit: "20"}
+  - {id: la.independence, name: "Lineare Unabhängigkeit, Basis", topic: LA.VEC, unit: null}
+  - {id: la.map, name: "Lineare Abbildungen und Abbildungsmatrix", topic: LA.MAP, unit: "21"}
+  - {id: la.affine, name: "Affine Abbildungen, homogene Koordinaten", topic: LA.MAP, unit: null}
+  - {id: la.matrix_vector, name: "Matrix mal Vektor", topic: LA.MAT, unit: "21"}
+  - {id: la.matrix_sum, name: "Matrizen addieren und skalieren", topic: LA.MAT, unit: "21"}
+  - {id: la.matrix_product, name: "Matrixprodukt und Komposition", topic: LA.MAT, unit: null}
+  - {id: la.transpose, name: "Transponierte Matrix", topic: LA.MAT, unit: null}
+  - {id: la.matrix_inverse, name: "Inverse Matrix", topic: LA.MAT, unit: null}
+  - {id: la.lgs, name: "Gauß und Gauß-Jordan", topic: LA.LGS, unit: "22"}
+  - {id: la.lgs_parameter, name: "LGS mit Parameter", topic: LA.LGS, unit: "22"}
+  - {id: la.kernel_rank, name: "Rang, Kern und Rangsatz", topic: LA.LGS, unit: "22"}
+  - {id: la.determinant, name: "Determinanten", topic: LA.DET, unit: null}
+  - {id: la.eigen, name: "Eigenwerte und Eigenvektoren", topic: LA.EIGEN, unit: null}
+  - {id: la.diagonal, name: "Diagonalisierung", topic: LA.EIGEN, unit: null}

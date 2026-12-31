@@ -6,6 +6,7 @@ from alembic import context
 from sqlalchemy import create_engine, pool
 
 from exampredict.config import get_settings
+from exampredict.db import course_models  # noqa: F401  (registers the tables of migration 0005)
 from exampredict.db.models import Base
 
 config = context.config

@@ -10,9 +10,13 @@ from sqlalchemy.orm import Session, sessionmaker
 from exampredict.config import get_settings
 
 
+CONNECT_TIMEOUT = 5            # seconds; without a running server a call must fail soon instead of hanging
+
+
 @lru_cache(maxsize=1)
 def get_engine() -> Engine:
-    return create_engine(get_settings().database_url(), pool_pre_ping=True, future=True)
+    return create_engine(get_settings().database_url(), pool_pre_ping=True, future=True,
+                         connect_args={"connect_timeout": CONNECT_TIMEOUT})
 
 
 @contextmanager

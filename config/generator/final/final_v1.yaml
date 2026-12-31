@@ -1,0 +1,40 @@
+# EXAMPLE configuration without results from actual exams.
+# Practice-exam generator for the final examination of Mathematics 1 (exampredict.generator.final).
+# Declare all values before the first exam is built. A change needs a new version file.
+generator_id: math1_final
+version: 1
+target: config/targets/hka_math1_ws2627_final.yaml
+
+format:                                   # example format
+  total_points: 100
+  minutes: 90
+  tasks: {min: 5, max: 7}
+  aids: "ein beidseitig handbeschriebenes DIN-A4-Blatt, kein Taschenrechner"
+  max_exam_pages: 5
+
+# Historical point profile = output of the method chosen by the pre-declared backtest (descriptive, not a forecast
+# of the coming exam). The build stops if that run or its choice differs.
+profile:
+  method: B5-mean@current
+  backtest_run: fbt-000000000000          # placeholder; name the run on your own corpus
+  # Topics outside the study scope lose their points. They are redistributed inside the same block, so the balance
+  # between foundations and linear algebra stays as in the finals.
+  redistribution: within_block
+  blocks:
+    foundations: [BASICS, NUMBER, FUNC, PERM, ALG, POLY]
+    linear_algebra: [LA.VEC, LA.MAP, LA.MAT, LA.LGS, LA.DET, LA.EIGEN]
+
+planner:
+  max_planned_minutes: 90
+  max_unit_share: 0.30                    # no planning unit gets more than this share of the points
+  tolerance: 0.03                         # the seed picks among plans within this distance (TVD) of the best plan
+  max_draws: 60                           # redraws of one task if its numbers occur in known material
+
+# Default study scope: everything published so far according to the catalogue (no unit number in the source code).
+default_scope: {mode: covered}
+
+# Final exams, declared in advance. The seed is never chosen by looking at an output.
+final_exams:
+  - {label: demo1, seed: 20270001, scope: {mode: covered}}
+
+render: {timeout_seconds: 180}
